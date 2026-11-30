@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ops Management Demo · Timothy Herrera</title>
-<meta name="description" content="A one-page demo of how a site operations manager runs a robot data collection site: staffing, output, quality coaching, robots, safety, hiring and headcount planning.">
+<meta name="description" content="A one-page demo of how a site operations manager runs a robot data collection site: people, output, robots and equipment, process, safety, cross-team work, and facilities and budget.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M8 24 L14 13 L24 9' stroke='%2322d3ee' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='14' cy='13' r='2.6' fill='%23f97316'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,14 +35,14 @@
 
   .title { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin: 6px 0 18px; }
   .title h1 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); letter-spacing: -.01em; }
-  .title p { margin: 6px 0 0; color: var(--muted); max-width: 640px; }
+  .title p { margin: 6px 0 0; color: var(--muted); max-width: 660px; }
   .site-meta { font: 500 13px "JetBrains Mono", monospace; color: var(--muted); text-align: right; }
 
   .controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 5; background: rgba(10,15,26,.92); backdrop-filter: blur(6px); padding: 10px 0; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
   .tabs, .seg { display: flex; gap: 4px; flex-wrap: wrap; }
   .tabs button, .seg button {
     font: 500 14px Inter, sans-serif; color: var(--muted); background: transparent;
-    border: 1px solid transparent; border-radius: 9px; padding: 7px 12px; cursor: pointer;
+    border: 1px solid transparent; border-radius: 9px; padding: 7px 11px; cursor: pointer;
   }
   .tabs button:hover, .seg button:hover { color: var(--text); background: var(--bg-2); }
   .tabs button[aria-selected="true"] { color: var(--text); background: var(--card); border-color: var(--line); }
@@ -52,19 +52,14 @@
 
   .panel { display: none; }
   .panel.active { display: block; }
-  .lead { color: var(--muted); margin: 0 0 16px; max-width: 760px; }
+  .lead { color: var(--muted); margin: 0 0 16px; max-width: 800px; }
 
   .grid { display: grid; gap: 14px; }
   .kpis { grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); margin-bottom: 14px; }
   .two { grid-template-columns: 1.6fr 1fr; }
   .half { grid-template-columns: 1fr 1fr; }
+  .stack > * + * { margin-top: 14px; }
   @media (max-width: 860px) { .two, .half { grid-template-columns: 1fr; } }
-  @media (max-width: 640px) {
-    .kpis { grid-template-columns: 1fr 1fr; }
-    .controls { position: static; }
-    .site-meta { text-align: left; }
-    .kpi .val { font-size: 24px; }
-  }
 
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
   .card h3 { font-size: 15px; margin-bottom: 4px; }
@@ -73,6 +68,14 @@
   .kpi .val { font: 600 28px "Space Grotesk", sans-serif; margin: 4px 0 2px; }
   .kpi .note { font-size: 12.5px; color: var(--muted); }
   .good { color: var(--green); } .bad { color: var(--red); } .warn { color: var(--amber); }
+
+  .roles { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); margin-bottom: 14px; }
+  .role { text-align: left; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
+  .role:hover { border-color: rgba(34,211,238,.5); }
+  .role .rh { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .role .rn { font: 600 15px "Space Grotesk", sans-serif; }
+  .role .rd { color: var(--muted); font-size: 13px; line-height: 1.45; }
+  .role .rs { font-size: 12.5px; margin-top: auto; padding-top: 4px; }
 
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   th { text-align: left; color: var(--muted); font-weight: 500; font-size: 12.5px; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
@@ -86,15 +89,16 @@
   .pill.down { color: var(--red); border-color: rgba(248,113,113,.35); background: rgba(248,113,113,.08); }
   .pill.maint { color: var(--amber); border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.08); }
   .pill.info { color: var(--cyan); border-color: rgba(34,211,238,.35); background: rgba(34,211,238,.08); }
-  .shift-tag { font-size: 12px; font-weight: 500; }
+  .shift-tag { font-size: 12px; font-weight: 500; white-space: nowrap; }
 
   .btn { font: 500 13px Inter, sans-serif; color: #04121a; background: var(--cyan); border: 0; border-radius: 8px; padding: 6px 11px; cursor: pointer; white-space: nowrap; }
   .btn:hover { filter: brightness(1.1); }
   .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
-  .btn:disabled { opacity: .45; cursor: default; }
 
   .bar { height: 8px; border-radius: 99px; background: var(--bg-2); overflow: hidden; min-width: 70px; }
   .bar > span { display: block; height: 100%; border-radius: 99px; background: var(--cyan); }
+  .barcell { display: flex; gap: 8px; align-items: center; }
+  .barcell .bar { flex: 1; }
 
   .rigs { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   .rig { background: var(--bg-2); border: 1px solid var(--line); border-radius: 11px; padding: 12px; }
@@ -103,10 +107,18 @@
   .rig.down { border-color: rgba(248,113,113,.45); }
   .rig.maint { border-color: rgba(251,191,36,.45); }
 
-  .funnel-row { display: grid; grid-template-columns: 150px 1fr 60px; gap: 10px; align-items: center; margin: 8px 0; font-size: 14px; }
-  .funnel-row .track { height: 26px; background: var(--bg-2); border-radius: 7px; overflow: hidden; }
+  .funnel-row { display: grid; grid-template-columns: 140px 1fr 44px; gap: 10px; align-items: center; margin: 8px 0; font-size: 14px; }
+  .funnel-row .track { height: 24px; background: var(--bg-2); border-radius: 7px; overflow: hidden; }
   .funnel-row .fill { height: 100%; background: linear-gradient(90deg, rgba(34,211,238,.85), rgba(34,211,238,.45)); border-radius: 7px; }
-  .drop { color: var(--muted); font-size: 12px; padding-left: 160px; margin: -4px 0 2px; }
+  .drop { color: var(--muted); font-size: 12px; padding-left: 150px; margin: -4px 0 2px; }
+
+  .report { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 14px; white-space: pre-wrap; line-height: 1.6; }
+  .checklist { list-style: none; padding: 0; margin: 0; }
+  .checklist li { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-bottom: 1px solid rgba(30,42,66,.6); font-size: 14px; }
+  .checklist li:last-child { border-bottom: 0; }
+  .checklist input { margin-top: 3px; accent-color: var(--cyan); width: 16px; height: 16px; }
+  .checklist .done { color: var(--muted); text-decoration: line-through; }
+  .checklist .owner { margin-left: auto; color: var(--muted); font-size: 12.5px; white-space: nowrap; }
 
   .planner label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
   .planner input { width: 100%; margin-top: 4px; font: 500 15px Inter, sans-serif; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
@@ -118,6 +130,15 @@
   svg text { font-family: Inter, sans-serif; }
   .empty { color: var(--muted); font-size: 14px; padding: 10px 0; }
   footer { color: var(--muted); font-size: 13px; margin-top: 30px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+  @media (max-width: 640px) {
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .controls { position: static; }
+    .site-meta { text-align: left; }
+    .kpi .val { font-size: 24px; }
+    .funnel-row { grid-template-columns: 110px 1fr 36px; }
+    .drop { padding-left: 120px; }
+  }
 </style>
 </head>
 <body>
@@ -130,7 +151,7 @@
   <div class="title">
     <div>
       <h1>Ops Management Demo</h1>
-      <p>What a site operations manager watches across every shift of a robot data collection site: people, output, quality, robots, safety and hiring, in one place.</p>
+      <p>Everything a site operations manager owns at a robot data collection site, across every shift: people, output, robots, process, safety, the teams they work with, and the budget.</p>
     </div>
     <div class="site-meta" id="siteMeta"></div>
   </div>
@@ -152,72 +173,37 @@
       </div>
       <div class="card">
         <h3>Needs your attention</h3>
-        <p class="sub">Pulled from every tab, most urgent first.</p>
+        <p class="sub">Pulled from every area, most urgent first.</p>
         <div id="ovAlerts"></div>
       </div>
     </div>
+    <h2 style="font-size:18px;margin:26px 0 4px">What a site operations manager owns</h2>
+    <p class="lead">Seven areas, one page each. Click one to open it.</p>
+    <div class="grid roles" id="roles"></div>
   </section>
 
-  <!-- Staffing -->
-  <section class="panel" id="p-staffing" role="tabpanel">
-    <p class="lead">Each shift is a pod run by a supervisor. Coverage compares operators present with operators scheduled today.</p>
-    <div class="grid kpis" id="stKpis"></div>
+  <!-- People -->
+  <section class="panel" id="p-people" role="tabpanel">
+    <p class="lead">Hiring, schedules across all shifts, and managing the shift supervisors and leads who manage the operators. Performance problems that supervisors escalate land here.</p>
+    <div class="grid kpis" id="pplKpis"></div>
     <div class="card scroll">
       <h3>Shifts today</h3>
       <p class="sub">Coverage below 90% means stations sit idle unless work is reassigned.</p>
       <table id="stTable"></table>
     </div>
-  </section>
-
-  <!-- Quality -->
-  <section class="panel" id="p-quality" role="tabpanel">
-    <p class="lead">Scorecards come in daily. Anyone below the 90% QA bar gets side-by-side coaching within 24 hours; two misses in a row trigger re-certification.</p>
-    <div class="grid kpis" id="qaKpis"></div>
-    <div class="card scroll">
-      <h3>Coaching queue</h3>
-      <p class="sub">Operators below the bar, sorted by time left in the 24-hour window.</p>
-      <table id="qaTable"></table>
-    </div>
-    <div class="card scroll" style="margin-top:14px">
-      <h3>All operators</h3>
-      <p class="sub">QA pass rate and accepted episodes per operator-hour over the last 7 days.</p>
-      <table id="opTable"></table>
-    </div>
-  </section>
-
-  <!-- Robots -->
-  <section class="panel" id="p-robots" role="tabpanel">
-    <p class="lead">Every collection rig at the site. Mark a rig fixed once the technician hands it back; uptime and the overview update.</p>
-    <div class="grid kpis" id="rbKpis"></div>
-    <div class="grid rigs" id="rigGrid"></div>
-    <div class="card scroll" style="margin-top:14px">
-      <h3>Downtime log</h3>
-      <p class="sub">What broke and why, so repeat failures stand out.</p>
-      <table id="dtTable"></table>
-    </div>
-  </section>
-
-  <!-- Safety -->
-  <section class="panel" id="p-safety" role="tabpanel">
-    <div class="grid kpis" id="sfKpis"></div>
-    <div class="grid half">
+    <div class="grid half" style="margin-top:14px">
       <div class="card scroll">
-        <h3>Incident log</h3>
-        <p class="sub">Near misses count: they show where the next injury comes from.</p>
-        <table id="incTable"></table>
+        <h3>Supervisors and leads</h3>
+        <p class="sub">Your direct reports. Each one runs a shift pod.</p>
+        <table id="supTable"></table>
       </div>
       <div class="card scroll">
-        <h3>SOPs and training</h3>
-        <p class="sub">Share of current operators trained on the latest version.</p>
-        <table id="sopTable"></table>
+        <h3>Escalations from supervisors</h3>
+        <p class="sub">Problems that need more than coaching on the floor.</p>
+        <table id="escTable"></table>
       </div>
     </div>
-  </section>
-
-  <!-- Hiring -->
-  <section class="panel" id="p-hiring" role="tabpanel">
-    <p class="lead">Operators come through a working interview, then a ramp cohort that ends in certification.</p>
-    <div class="grid half">
+    <div class="grid half" style="margin-top:14px">
       <div class="card">
         <h3>Hiring funnel, last 30 days</h3>
         <p class="sub">Candidates at each stage and the share who moved on.</p>
@@ -225,8 +211,142 @@
       </div>
       <div class="card scroll">
         <h3>Current ramp cohort</h3>
-        <p class="sub">New operators working toward the certification bar (90% QA for 5 straight shifts).</p>
+        <p class="sub">New operators working toward certification (90% QA for 5 straight shifts).</p>
         <table id="rampTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Output -->
+  <section class="panel" id="p-output" role="tabpanel">
+    <p class="lead">Site-wide targets for accepted episodes, robot uptime and QA pass rate, reported to leadership every week with an explanation of any miss.</p>
+    <div class="grid kpis" id="outKpis"></div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div><h3>Weekly report to leadership</h3><p class="sub" style="margin:0">Written from this week's numbers. Copy it into Slack or email.</p></div>
+        <button class="btn" id="copyReport">Copy report</button>
+      </div>
+      <div class="report" id="report" style="margin-top:12px"></div>
+    </div>
+    <div class="grid half" style="margin-top:14px">
+      <div class="card scroll">
+        <h3>Coaching queue</h3>
+        <p class="sub">Operators below the 90% QA bar get side-by-side coaching within 24 hours.</p>
+        <table id="qaTable"></table>
+      </div>
+      <div class="card scroll">
+        <h3>Output by shift, this week</h3>
+        <p class="sub">Accepted episodes against each shift's share of the target.</p>
+        <table id="shiftOutTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Robots -->
+  <section class="panel" id="p-robots" role="tabpanel">
+    <p class="lead">Enough working robots, sensors and rigs for every shift. Repairs with the technicians, spare parts on hand, and upgrades planned around downtime.</p>
+    <div class="grid kpis" id="rbKpis"></div>
+    <div class="grid rigs" id="rigGrid"></div>
+    <div class="card scroll" style="margin-top:14px">
+      <h3>Downtime log</h3>
+      <p class="sub">What broke and why, so repeat failures stand out.</p>
+      <table id="dtTable"></table>
+    </div>
+    <div class="grid half" style="margin-top:14px">
+      <div class="card scroll">
+        <h3>Spare parts</h3>
+        <p class="sub">Reorder before stock drops below what one week of failures uses.</p>
+        <table id="spareTable"></table>
+      </div>
+      <div class="card scroll">
+        <h3>Planned upgrades</h3>
+        <p class="sub">Scheduled into the slowest shift so output holds.</p>
+        <table id="upgTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="panel" id="p-process" role="tabpanel">
+    <p class="lead">SOPs, training programs and quality checks that stay the same on every shift, plus the playbook for opening the next site.</p>
+    <div class="grid kpis" id="prKpis"></div>
+    <div class="grid half">
+      <div class="card scroll">
+        <h3>SOPs</h3>
+        <p class="sub">Share of current operators trained on the latest version.</p>
+        <table id="sopTable"></table>
+      </div>
+      <div class="card scroll">
+        <h3>Cross-shift QA audit</h3>
+        <p class="sub">The same tasks spot-checked on every shift. A gap between shifts means the SOP is being read differently.</p>
+        <table id="auditTable"></table>
+      </div>
+    </div>
+    <div class="grid half" style="margin-top:14px">
+      <div class="card scroll">
+        <h3>Training programs</h3>
+        <p class="sub">Who is in each program right now.</p>
+        <table id="progTable"></table>
+      </div>
+      <div class="card">
+        <h3>New site playbook: Site 2 (Oakland)</h3>
+        <p class="sub" id="pbSub"></p>
+        <ul class="checklist" id="playbook"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Safety -->
+  <section class="panel" id="p-safety" role="tabpanel">
+    <p class="lead">Safety rules for working near robots, incident reports, and data handling.</p>
+    <div class="grid kpis" id="sfKpis"></div>
+    <div class="card scroll">
+      <h3>Incident log</h3>
+      <p class="sub">Near misses count: they show where the next injury comes from.</p>
+      <table id="incTable"></table>
+    </div>
+    <div class="card scroll" style="margin-top:14px">
+      <h3>Compliance checks</h3>
+      <p class="sub">Recurring checks for robot safety and data handling.</p>
+      <table id="compTable"></table>
+    </div>
+  </section>
+
+  <!-- Cross-team -->
+  <section class="panel" id="p-teams" role="tabpanel">
+    <p class="lead">The main onsite contact for engineering, research and data teams: passing along what's breaking on the floor and rolling out new hardware and workflows.</p>
+    <div class="grid kpis" id="tmKpis"></div>
+    <div class="card scroll">
+      <h3>Issues sent to other teams</h3>
+      <p class="sub">Each one has an owner on their side and a floor impact on ours.</p>
+      <table id="issueTable"></table>
+    </div>
+    <div class="card scroll" style="margin-top:14px">
+      <h3>Rollouts to the floor</h3>
+      <p class="sub">New hardware and workflows move from pilot to training to live on every shift.</p>
+      <table id="rollTable"></table>
+    </div>
+  </section>
+
+  <!-- Facilities -->
+  <section class="panel" id="p-facilities" role="tabpanel">
+    <p class="lead">The space, vendors, supplies and the site budget.</p>
+    <div class="grid kpis" id="fcKpis"></div>
+    <div class="card scroll">
+      <h3>November budget</h3>
+      <p class="sub">Month to date (30 of 30 days) against plan.</p>
+      <table id="budgetTable"></table>
+    </div>
+    <div class="grid half" style="margin-top:14px">
+      <div class="card scroll">
+        <h3>Vendors</h3>
+        <p class="sub">Contracts and renewals coming up.</p>
+        <table id="vendorTable"></table>
+      </div>
+      <div class="card scroll">
+        <h3>Supply orders</h3>
+        <p class="sub">Task props, cleaning and floor supplies.</p>
+        <table id="supplyTable"></table>
       </div>
     </div>
   </section>
@@ -266,20 +386,21 @@
   let seed = 20261130;
   const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const between = (a, b) => a + (b - a) * rnd();
-  const pick = arr => arr[Math.floor(rnd() * arr.length)];
 
   const TODAY = new Date(2026, 10, 30);
   const DAILY_TARGET = 1000;
+  const WEEKLY_TARGET = 7000;
   const QA_BAR = 0.90;
+  const HOURS = 7.5;
   const SHIFTS = [
-    { id: 'day', name: 'Day', hours: '6:00a–2:30p', color: 'var(--day)', sup: 'Maya R.' },
-    { id: 'swing', name: 'Swing', hours: '2:30p–11:00p', color: 'var(--swing)', sup: 'Jordan P.' },
-    { id: 'night', name: 'Night', hours: '11:00p–7:30a', color: 'var(--night)', sup: 'Sam O.' },
+    { id: 'day', name: 'Day', hours: '6:00a–2:30p', color: 'var(--day)', sup: 'Maya R.', lead: 'Chris D.' },
+    { id: 'swing', name: 'Swing', hours: '2:30p–11:00p', color: 'var(--swing)', sup: 'Jordan P.', lead: 'Pat L.' },
+    { id: 'night', name: 'Night', hours: '11:00p–7:30a', color: 'var(--night)', sup: 'Sam O.', lead: 'Rae V.' },
   ];
   const shiftById = Object.fromEntries(SHIFTS.map(s => [s.id, s]));
 
-  const FIRST = ['Ava','Ben','Carla','Dev','Elena','Femi','Gus','Hana','Ivan','Jade','Kofi','Lena','Marco','Nia','Omar','Priya','Quinn','Rosa','Theo','Tara','Uma','Vic','Wes','Ximena','Yuki','Zane','Ali','Bea','Cruz','Dina','Eli','Faye'];
-  const operators = FIRST.slice(0, 30).map((name, i) => {
+  const FIRST = ['Ava','Ben','Carla','Dev','Elena','Femi','Gus','Hana','Ivan','Jade','Kofi','Lena','Marco','Nia','Omar','Priya','Quinn','Rosa','Theo','Tara','Uma','Vic','Wes','Ximena','Yuki','Zane','Ali','Bea','Cruz','Dina'];
+  const operators = FIRST.map((name, i) => {
     const shift = SHIFTS[i % 3].id;
     let qa = between(0.902, 0.985);
     if (i === 4 || i === 13 || i === 23) qa = between(0.81, 0.885);
@@ -291,39 +412,91 @@
     };
   });
 
-  const rigReasons = ['Wrist camera dropout', 'Gripper actuator fault', 'Teleop controller drift', 'Firmware update', 'Base wheel encoder', 'Calibration'];
   const rigs = Array.from({ length: 12 }, (_, i) => {
-    let status = 'running';
-    if (i === 3 || i === 9) status = 'down';
-    if (i === 6) status = 'maint';
+    const status = i === 3 || i === 9 ? 'down' : i === 6 ? 'maint' : 'running';
     return {
-      id: 'R-' + String(i + 1).padStart(2, '0'),
-      status, uptime: status === 'running' ? between(0.93, 0.995) : between(0.78, 0.9),
+      id: 'R-' + String(i + 1).padStart(2, '0'), status,
+      uptime: status === 'running' ? between(0.93, 0.995) : between(0.78, 0.9),
       reason: { 3: 'Wrist camera dropout', 6: 'Firmware update', 9: 'Gripper actuator fault' }[i] || '',
       since: { 3: '2h 20m', 6: '45m', 9: '1h 35m' }[i] || '',
     };
   });
   const downtimeLog = [
-    { date: 'Nov 30', rig: 'R-04', issue: 'Wrist camera dropout', mins: 140, fix: 'Reseated camera cable; replacing harness', open: true },
+    { date: 'Nov 30', rig: 'R-04', issue: 'Wrist camera dropout', mins: 140, fix: 'Reseated cable; harness on order', open: true },
     { date: 'Nov 30', rig: 'R-10', issue: 'Gripper actuator fault', mins: 95, fix: 'Waiting on spare actuator', open: true },
     { date: 'Nov 29', rig: 'R-04', issue: 'Wrist camera dropout', mins: 60, fix: 'Reseated camera cable', open: false },
     { date: 'Nov 28', rig: 'R-02', issue: 'Teleop controller drift', mins: 35, fix: 'Recalibrated controller', open: false },
     { date: 'Nov 27', rig: 'R-07', issue: 'Firmware update', mins: 45, fix: 'Planned; pushed v4.12', open: false },
     { date: 'Nov 26', rig: 'R-11', issue: 'Base wheel encoder', mins: 120, fix: 'Swapped encoder', open: false },
   ];
+  const spares = [
+    { part: 'Gripper actuator', onHand: 0, min: 2, lead: '5 days', ordered: true },
+    { part: 'Wrist camera harness', onHand: 1, min: 3, lead: '3 days', ordered: false },
+    { part: 'Gripper finger pads', onHand: 24, min: 12, lead: '2 days', ordered: false },
+    { part: 'Teleop controller', onHand: 3, min: 2, lead: '7 days', ordered: false },
+    { part: 'Wheel encoder', onHand: 2, min: 2, lead: '4 days', ordered: false },
+  ];
+  const upgrades = [
+    { what: 'Firmware v4.13 (camera stability fix)', rigs: '12 rigs', when: 'Tue Dec 1, Night', done: 1, total: 12 },
+    { what: 'Gripper v2 finger pads', rigs: '12 rigs', when: 'Dec 2–4, Night', done: 4, total: 12 },
+    { what: 'Head camera recalibration', rigs: '12 rigs', when: 'Monthly, Dec 7', done: 0, total: 12 },
+  ];
 
   const incidents = [
     { date: 'Nov 29', shift: 'night', type: 'Near miss', what: 'Operator inside arm reach during scene reset', status: 'Open', action: 'Re-brief reset SOP at night huddle' },
-    { date: 'Nov 26', shift: 'swing', type: 'Robot e-stop', what: 'Unexpected arm motion after recovery', status: 'Closed', action: 'Logged with hardware; firmware fix shipped' },
+    { date: 'Nov 26', shift: 'swing', type: 'Robot e-stop', what: 'Unexpected arm motion after recovery', status: 'Closed', action: 'Logged with hardware; firmware fix in v4.13' },
     { date: 'Nov 21', shift: 'day', type: 'Data handling', what: 'Episode recorded with a face in frame', status: 'Closed', action: 'Episode deleted; camera masks re-checked' },
     { date: 'Nov 12', shift: 'day', type: 'Minor injury', what: 'Pinched finger loading a dish rack', status: 'Closed', action: 'Added glove step to dishwasher task SOP' },
   ];
+  const compliance = [
+    { check: 'E-stop test on every rig', freq: 'Each shift start', last: 'Today, Day', result: '11/11 running rigs pass', ok: true },
+    { check: 'Privacy masking on head and wrist cameras', freq: 'Daily', last: 'Today', result: 'Pass', ok: true },
+    { check: 'Episode data audit (no faces, no PII)', freq: 'Weekly, 50 random episodes', last: 'Nov 27', result: '50/50 clean', ok: true },
+    { check: 'Robot keep-out zone markings', freq: 'Weekly walk', last: 'Nov 25', result: 'Zone at R-09 faded; tape ordered', ok: false },
+    { check: 'Incident reports filed within 24h', freq: 'Ongoing', last: 'Nov 29', result: '4/4 on time', ok: true },
+  ];
+
   const sops = [
     { name: 'Scene reset & robot recovery', ver: 'v3.2', updated: 'Nov 27', trained: 0.71 },
     { name: 'Teleop task: dishwasher loading', ver: 'v2.0', updated: 'Nov 14', trained: 0.93 },
     { name: 'Data handling & privacy', ver: 'v1.4', updated: 'Oct 30', trained: 1.0 },
     { name: 'Rig shift handoff checklist', ver: 'v1.1', updated: 'Nov 20', trained: 0.87 },
     { name: 'E-stop & lab safety', ver: 'v2.3', updated: 'Sep 18', trained: 1.0 },
+  ];
+  const audits = [
+    { task: 'Dishwasher loading', day: 0.95, swing: 0.93, night: 0.86 },
+    { task: 'Towel folding', day: 0.92, swing: 0.94, night: 0.91 },
+    { task: 'Block sorting', day: 0.97, swing: 0.96, night: 0.95 },
+  ];
+  const programs = [
+    { name: 'New operator onboarding', length: '5 days + ramp', people: 6, owner: 'Shift leads' },
+    { name: 'Re-certification', length: '2 shifts', people: 2, owner: 'Supervisors' },
+    { name: 'Lead in training', length: '6 weeks', people: 2, owner: 'Site manager' },
+    { name: 'New task rollout: dish rack v2', length: '1 shift', people: 30, owner: 'Research + leads' },
+  ];
+  const playbook = [
+    { item: 'Floor plan and rig layout signed off', owner: 'Facilities', done: true },
+    { item: 'Network, power and camera masking tested', owner: 'IT + Hardware', done: true },
+    { item: 'SOP pack copied from Site 1 (latest versions)', owner: 'Site manager', done: true },
+    { item: 'Hire 2 supervisors (promote from Site 1 leads)', owner: 'Site manager', done: false },
+    { item: 'First cohort: 12 operators hired', owner: 'Recruiting', done: false },
+    { item: 'Onboarding trainers rotated in from Site 1', owner: 'Shift leads', done: false },
+    { item: 'Safety walkthrough and keep-out zones marked', owner: 'Safety', done: false },
+    { item: 'Day-one KPI dashboard and handoff report live', owner: 'Site manager', done: false },
+  ];
+
+  const supervisors = [
+    { name: 'Maya R.', role: 'Supervisor', shift: 'day', reports: 10, oneOnOne: 'Nov 25', note: 'Ready for Site 2 lead role' },
+    { name: 'Jordan P.', role: 'Supervisor', shift: 'swing', reports: 10, oneOnOne: 'Nov 24', note: '' },
+    { name: 'Sam O.', role: 'Supervisor', shift: 'night', reports: 10, oneOnOne: 'Nov 17', note: '1:1 overdue' },
+    { name: 'Chris D.', role: 'Lead', shift: 'day', reports: 0, oneOnOne: 'Nov 26', note: 'Runs onboarding reps' },
+    { name: 'Pat L.', role: 'Lead', shift: 'swing', reports: 0, oneOnOne: 'Nov 26', note: '' },
+    { name: 'Rae V.', role: 'Lead', shift: 'night', reports: 0, oneOnOne: 'Nov 19', note: 'In lead training' },
+  ];
+  const escalations = [
+    { from: 'Sam O.', shift: 'night', about: 'Ximena N.', issue: 'Second QA miss in a row after coaching', days: 1, action: 'Re-certification shift with Rae V.', resolved: false },
+    { from: 'Jordan P.', shift: 'swing', about: 'Swing attendance', issue: 'Three late arrivals this week, same two people', days: 3, action: 'Formal attendance conversation', resolved: false },
+    { from: 'Maya R.', shift: 'day', about: 'Station rotation', issue: 'Operators asking to rotate off dishwasher task', days: 5, action: 'Rotate every 2 hours starting Dec 1', resolved: true },
   ];
   const funnel = [['Applied', 124], ['Phone screen', 52], ['Working interview', 21], ['Offer', 9], ['Started ramp', 6]];
   const ramp = [
@@ -335,38 +508,79 @@
     { name: 'Ivy C.', shift: 'night', day: 2, streak: 0, qa: 0.81 },
   ];
 
+  const issues = [
+    { id: 'HW-212', team: 'Hardware engineering', issue: 'R-04 wrist camera drops out mid-episode (3rd time)', raised: 'Nov 29', owner: 'Dana K.', impact: '~60 episodes/day lost', status: 'In progress' },
+    { id: 'HW-209', team: 'Hardware engineering', issue: 'Unexpected arm motion after recovery', raised: 'Nov 26', owner: 'Dana K.', impact: 'Safety', status: 'Fix in v4.13' },
+    { id: 'RS-88', team: 'Research', issue: 'Dish rack task: success criteria unclear for half-loaded racks', raised: 'Nov 27', owner: 'Lee M.', impact: '8% of episodes rejected', status: 'Waiting on them' },
+    { id: 'DT-41', team: 'Data / ML', issue: 'QA scorecards arriving 18h late on Night shift', raised: 'Nov 24', owner: 'Ari S.', impact: 'Coaching window too short', status: 'In progress' },
+    { id: 'IT-15', team: 'IT', issue: 'Station 7 Wi-Fi drops during uploads', raised: 'Nov 20', owner: 'Help desk', impact: 'Re-uploads', status: 'Closed' },
+  ];
+  const rollouts = [
+    { what: 'Dish rack v2 task', team: 'Research', stage: 2, note: 'Training all shifts this week' },
+    { what: 'Gripper v2 finger pads', team: 'Hardware', stage: 1, note: 'Pilot on R-01 to R-04' },
+    { what: 'New episode labeling tool', team: 'Data / ML', stage: 3, note: 'Live on all shifts since Nov 23' },
+    { what: 'Firmware v4.13', team: 'Hardware', stage: 1, note: 'Pilot on R-07; full push Dec 1' },
+  ];
+  const STAGES = ['Planned', 'Pilot', 'Training', 'Live'];
+
+  const budget = [
+    { cat: 'Operator labor', plan: 186000, actual: 181400 },
+    { cat: 'Overtime', plan: 9000, actual: 14200 },
+    { cat: 'Robot parts & repairs', plan: 12000, actual: 15800 },
+    { cat: 'Task props & supplies', plan: 6500, actual: 5900 },
+    { cat: 'Facilities (rent share, utilities)', plan: 38000, actual: 38000 },
+    { cat: 'Vendors (cleaning, security, staffing)', plan: 14500, actual: 14100 },
+    { cat: 'Training', plan: 4000, actual: 2600 },
+  ];
+  const vendors = [
+    { name: 'Staffing agency', what: 'Operator recruiting pipeline', renews: 'Jan 15', status: 'Review fill rate' },
+    { name: 'Parts distributor', what: 'Actuators, cameras, harnesses', renews: 'Mar 1', status: 'Late on actuators' },
+    { name: 'Cleaning service', what: 'Nightly floor and kitchen clean', renews: 'Feb 1', status: 'On track' },
+    { name: 'Security', what: 'Badge access and overnight guard', renews: 'Jun 30', status: 'On track' },
+  ];
+  const supplies = [
+    { item: 'Dish racks and plates (task props)', qty: 40, status: 'Delivered', eta: 'Nov 28' },
+    { item: 'Towels, assorted (task props)', qty: 120, status: 'Shipped', eta: 'Dec 2' },
+    { item: 'Floor marking tape (keep-out zones)', qty: 6, status: 'Ordered', eta: 'Dec 3' },
+    { item: 'Nitrile gloves', qty: 20, status: 'Ordered', eta: 'Dec 2' },
+  ];
+
   // 14 days of accepted episodes by shift
   const days = Array.from({ length: 14 }, (_, i) => {
     const d = new Date(TODAY); d.setDate(d.getDate() - (13 - i));
     const byShift = {};
     SHIFTS.forEach((s, k) => {
       const base = [345, 330, 300][k];
-      const dip = (i === 5 && s.id === 'night') ? 0.72 : (i === 11 ? 0.9 : 1);
-      byShift[s.id] = Math.round(base * dip * between(0.9, 1.1));
+      const dip = (i === 5 && s.id === 'night') ? 0.72 : (i === 12 && s.id === 'night') ? 0.8 : (i === 11 ? 0.9 : 1);
+      byShift[s.id] = Math.round(base * dip * between(0.92, 1.08));
     });
     return { date: d, byShift };
   });
 
-  // ---------- state ----------
+  // ---------- helpers ----------
   const state = { tab: 'overview', shift: 'all' };
   const inShift = s => state.shift === 'all' || state.shift === s;
   const pct = (x, d = 0) => (x * 100).toFixed(d) + '%';
   const fmt = n => Math.round(n).toLocaleString('en-US');
+  const usd = n => '$' + fmt(n);
   const $ = id => document.getElementById(id);
   const shiftTag = id => `<span class="shift-tag" style="color:${shiftById[id].color}">● ${shiftById[id].name}</span>`;
   const kpi = (label, val, note, cls = '') => `<div class="card kpi"><div class="label">${label}</div><div class="val ${cls}">${val}</div><div class="note">${note}</div></div>`;
-  const HOURS = 7.5;
+  const barCell = (x, color) => `<div class="barcell"><div class="bar"><span style="width:${Math.min(1, x) * 100}%;background:${color}"></span></div><span>${pct(x)}</span></div>`;
+  const dShort = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const week = days.slice(-7);
+  const weekTotal = s => week.reduce((a, d) => a + d.byShift[s], 0);
 
   // ---------- header + controls ----------
   $('siteMeta').innerHTML = 'SF Collection Site 1<br>Mon, Nov 30, 2026 · 3 shifts';
-  const TABS = [['overview','Overview'],['staffing','Staffing'],['quality','Quality & coaching'],['robots','Robots & rigs'],['safety','Safety'],['hiring','Hiring'],['planner','Headcount planner']];
+  const TABS = [['overview','Overview'],['people','People'],['output','Output'],['robots','Robots & equipment'],['process','Process'],['safety','Safety'],['teams','Cross-team'],['facilities','Facilities & budget'],['planner','Headcount planner']];
+  const SHIFT_TABS = ['overview', 'people', 'output', 'safety'];
   $('tabs').innerHTML = TABS.map(([id, label]) => `<button role="tab" data-tab="${id}" aria-selected="${id === state.tab}">${label}</button>`).join('');
   $('shiftSeg').innerHTML = `<button data-shift="all" aria-pressed="true">All shifts</button>` +
     SHIFTS.map(s => `<button data-shift="${s.id}" aria-pressed="false"><span class="dot" style="background:${s.color}"></span>${s.name}</button>`).join('');
   $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.tab = b.dataset.tab; render(); });
   $('shiftSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.shift = b.dataset.shift; render(); });
 
-  // ---------- derived numbers ----------
   function metrics() {
     const ops = operators.filter(o => inShift(o.shift));
     const present = ops.filter(o => o.present);
@@ -381,6 +595,7 @@
     const openInc = incidents.filter(i => i.status === 'Open' && inShift(i.shift));
     return { ops, present, accepted, target, qa, eph, up, coachDue, openInc, shiftsInView };
   }
+  const budgetTotals = () => budget.reduce((a, b) => ({ plan: a.plan + b.plan, actual: a.actual + b.actual }), { plan: 0, actual: 0 });
 
   // ---------- overview ----------
   function renderOverview() {
@@ -394,7 +609,6 @@
       kpi('Rigs running', `${m.up}/${rigs.length}`, pct(m.up / rigs.length) + ' of the site', m.up / rigs.length >= 0.9 ? 'good' : 'warn') +
       kpi('Coaching due < 24h', m.coachDue.length, m.coachDue.length ? 'Below the QA bar' : 'Queue is clear', m.coachDue.length ? 'warn' : 'good');
 
-    // stacked bar chart
     const W = 640, H = 240, pad = { l: 44, r: 10, t: 12, b: 26 };
     const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
     const totals = days.map(d => m.shiftsInView.reduce((a, s) => a + d.byShift[s.id], 0));
@@ -413,7 +627,7 @@
       const x = pad.l + i * bw + bw * 0.18, w = bw * 0.64;
       m.shiftsInView.forEach(s => {
         const v = d.byShift[s.id];
-        svg += `<rect x="${x}" y="${y(acc + v)}" width="${w}" height="${y(acc) - y(acc + v)}" fill="${s.color}" opacity=".85"><title>${d.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} · ${s.name}: ${fmt(v)}</title></rect>`;
+        svg += `<rect x="${x}" y="${y(acc + v)}" width="${w}" height="${y(acc) - y(acc + v)}" fill="${s.color}" opacity=".85"><title>${dShort(d.date)} · ${s.name}: ${fmt(v)}</title></rect>`;
         acc += v;
       });
       if (i % 2 === 1 || i === days.length - 1) svg += `<text x="${x + w / 2}" y="${H - 8}" fill="#94a3b8" font-size="11" text-anchor="middle">${d.date.getMonth() + 1}/${d.date.getDate()}</text>`;
@@ -423,86 +637,140 @@
     $('ovChart').innerHTML = svg;
     $('ovLegend').innerHTML = m.shiftsInView.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('') + '<span><i style="background:transparent;border-top:2px dashed #e6ebf4;height:0;width:14px"></i>Daily target</span>';
 
-    // alerts
     const alerts = [];
     rigs.filter(r => r.status === 'down').forEach(r => alerts.push({ lvl: 'bad', t: `${r.id} down ${r.since}: ${r.reason}`, tab: 'robots' }));
     m.openInc.forEach(i => alerts.push({ lvl: 'bad', t: `Open ${i.type.toLowerCase()} on ${shiftById[i.shift].name}: ${i.what}`, tab: 'safety' }));
-    m.coachDue.slice().sort((a, b) => b.scorecardHrsAgo - a.scorecardHrsAgo).forEach(o => alerts.push({ lvl: 'warn', t: `Coach ${o.name} (${shiftById[o.shift].name}) · QA ${pct(o.qa, 1)} · ${24 - o.scorecardHrsAgo}h left`, tab: 'quality' }));
-    SHIFTS.filter(s => inShift(s.id)).forEach(s => {
-      const ops = operators.filter(o => o.shift === s.id), p = ops.filter(o => o.present).length;
-      if (p / ops.length < 0.9) alerts.push({ lvl: 'warn', t: `${s.name} shift at ${pct(p / ops.length)} coverage (${p}/${ops.length})`, tab: 'staffing' });
-    });
-    const lowSop = sops.filter(s => s.trained < 0.8);
-    lowSop.forEach(s => alerts.push({ lvl: 'warn', t: `Only ${pct(s.trained)} trained on "${s.name}" ${s.ver}`, tab: 'safety' }));
+    spares.filter(s => s.onHand < s.min && !s.ordered).forEach(s => alerts.push({ lvl: 'bad', t: `Reorder ${s.part.toLowerCase()}: ${s.onHand} on hand, need ${s.min}`, tab: 'robots' }));
+    escalations.filter(e => !e.resolved && inShift(e.shift)).forEach(e => alerts.push({ lvl: 'warn', t: `Escalation from ${e.from}: ${e.issue}`, tab: 'people' }));
+    m.coachDue.slice().sort((a, b) => b.scorecardHrsAgo - a.scorecardHrsAgo).forEach(o => alerts.push({ lvl: 'warn', t: `Coach ${o.name} (${shiftById[o.shift].name}) · QA ${pct(o.qa, 1)} · ${24 - o.scorecardHrsAgo}h left`, tab: 'output' }));
+    issues.filter(i => i.status === 'Waiting on them').forEach(i => alerts.push({ lvl: 'warn', t: `${i.team} owes an answer on ${i.id}: ${i.issue}`, tab: 'teams' }));
+    const bt = budgetTotals();
+    budget.filter(b => b.actual > b.plan * 1.15).forEach(b => alerts.push({ lvl: 'warn', t: `${b.cat} ${pct(b.actual / b.plan - 1)} over budget`, tab: 'facilities' }));
     $('ovAlerts').innerHTML = alerts.length
-      ? `<table>${alerts.map(a => `<tr><td><span class="pill ${a.lvl === 'bad' ? 'down' : 'maint'}">${a.lvl === 'bad' ? 'Now' : 'Today'}</span></td><td>${a.t}</td><td class="num"><button class="btn ghost" data-go="${a.tab}">Open</button></td></tr>`).join('')}</table>`
+      ? `<table>${alerts.slice(0, 8).map(a => `<tr><td><span class="pill ${a.lvl === 'bad' ? 'down' : 'maint'}">${a.lvl === 'bad' ? 'Now' : 'Today'}</span></td><td>${a.t}</td><td class="num"><button class="btn ghost" data-go="${a.tab}">Open</button></td></tr>`).join('')}</table>`
       : '<p class="empty">Nothing needs you right now.</p>';
+
+    const allOps = operators;
+    const roles = [
+      { tab: 'people', name: 'People', d: 'Hiring, schedules across all shifts, and managing the shift supervisors and leads. Handles performance problems supervisors escalate.',
+        s: `${escalations.filter(e => !e.resolved).length} open escalations · ${ramp.length} in ramp`, cls: 'warn' },
+      { tab: 'output', name: 'Output', d: 'Site-wide targets for episodes per day, robot uptime and QA pass rate, reported to leadership with an explanation of any miss.',
+        s: `${pct(week.reduce((a, d) => a + SHIFTS.reduce((b, s) => b + d.byShift[s.id], 0), 0) / WEEKLY_TARGET)} of weekly target`, cls: '' },
+      { tab: 'robots', name: 'Robots and equipment', d: 'Enough working robots, sensors and rigs. Repairs with technicians, spare parts and upgrades, planned around downtime.',
+        s: `${rigs.filter(r => r.status === 'running').length}/${rigs.length} rigs running · ${spares.filter(s => s.onHand < s.min).length} parts low`, cls: rigs.some(r => r.status === 'down') ? 'bad' : 'good' },
+      { tab: 'process', name: 'Process', d: 'SOPs, training programs and quality checks that stay the same across shifts, plus the playbook for opening a new site.',
+        s: `Site 2 playbook ${pct(playbook.filter(p => p.done).length / playbook.length)} done`, cls: '' },
+      { tab: 'safety', name: 'Safety and compliance', d: 'Safety rules for working near robots, incident reports and data handling.',
+        s: `${incidents.filter(i => i.status === 'Open').length} open incident · ${compliance.filter(c => !c.ok).length} check failing`, cls: incidents.some(i => i.status === 'Open') ? 'bad' : 'good' },
+      { tab: 'teams', name: 'Working with other teams', d: 'Main onsite contact for engineering, research and data teams. Passes along what is breaking and rolls out new hardware and workflows.',
+        s: `${issues.filter(i => i.status !== 'Closed').length} open issues · ${rollouts.filter(r => r.stage < 3).length} rollouts in progress`, cls: '' },
+      { tab: 'facilities', name: 'Facilities and budget', d: 'The space, vendors, supplies and the site budget.',
+        s: `${pct(bt.actual / bt.plan)} of November budget spent`, cls: bt.actual > bt.plan ? 'warn' : 'good' },
+    ];
+    $('roles').innerHTML = roles.map((r, i) => `<button class="role" data-go="${r.tab}"><div class="rh"><span class="rn">${i + 1}. ${r.name}</span><span style="color:var(--cyan)">→</span></div><div class="rd">${r.d}</div><div class="rs ${r.cls}">${r.s}</div></button>`).join('');
   }
 
-  // ---------- staffing ----------
-  function renderStaffing() {
+  // ---------- people ----------
+  function renderPeople() {
     const rows = SHIFTS.filter(s => inShift(s.id)).map(s => {
       const ops = operators.filter(o => o.shift === s.id);
       const p = ops.filter(o => o.present);
-      const cov = p.length / ops.length;
       const out = days[days.length - 1].byShift[s.id];
-      return { s, ops, p, cov, out, perHr: out / (p.length * HOURS) };
+      return { s, ops, p, cov: p.length / ops.length, out };
     });
     const sched = rows.reduce((a, r) => a + r.ops.length, 0), pres = rows.reduce((a, r) => a + r.p.length, 0);
-    $('stKpis').innerHTML =
-      kpi('Scheduled today', sched, `${rows.length} shift${rows.length > 1 ? 's' : ''}`) +
-      kpi('Present', pres, pct(pres / sched) + ' coverage', pres / sched >= 0.9 ? 'good' : 'warn') +
-      kpi('Call-outs', sched - pres, 'No-shows and sick calls') +
-      kpi('In ramp', operators.filter(o => inShift(o.shift) && o.cert === 'Ramp').length + ramp.filter(r => inShift(r.shift)).length, 'Not yet certified');
-    $('stTable').innerHTML = `<tr><th>Shift</th><th>Hours</th><th>Supervisor</th><th class="num">Present</th><th>Coverage</th><th class="num">Accepted, last shift</th><th class="num">Per operator-hour</th><th>Absent</th></tr>` +
-      rows.map(r => `<tr><td>${shiftTag(r.s.id)}</td><td>${r.s.hours}</td><td>${r.s.sup}</td><td class="num">${r.p.length}/${r.ops.length}</td>
-        <td><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="flex:1"><span style="width:${r.cov * 100}%;background:${r.cov >= 0.9 ? 'var(--green)' : 'var(--amber)'}"></span></div><span class="${r.cov >= 0.9 ? 'good' : 'warn'}">${pct(r.cov)}</span></div></td>
-        <td class="num">${fmt(r.out)}</td><td class="num">${r.perHr.toFixed(2)}</td>
-        <td>${r.ops.filter(o => !o.present).map(o => o.name).join(', ') || '<span class="good">None</span>'}</td></tr>`).join('');
+    const openEsc = escalations.filter(e => !e.resolved && inShift(e.shift)).length;
+    $('pplKpis').innerHTML =
+      kpi('Present today', `${pres}/${sched}`, pct(pres / sched) + ' coverage', pres / sched >= 0.9 ? 'good' : 'warn') +
+      kpi('Supervisors and leads', supervisors.filter(s => inShift(s.shift)).length, 'Direct reports') +
+      kpi('Open escalations', openEsc, 'From supervisors', openEsc ? 'warn' : 'good') +
+      kpi('In ramp', ramp.filter(r => inShift(r.shift)).length, 'New operators, not yet certified') +
+      kpi('Offer to start rate', pct(funnel[4][1] / funnel[3][1]), 'Last 30 days');
+    $('stTable').innerHTML = `<tr><th>Shift</th><th>Hours</th><th>Supervisor</th><th>Lead</th><th class="num">Present</th><th>Coverage</th><th class="num">Accepted, last shift</th><th>Absent</th></tr>` +
+      rows.map(r => `<tr><td>${shiftTag(r.s.id)}</td><td>${r.s.hours}</td><td>${r.s.sup}</td><td>${r.s.lead}</td><td class="num">${r.p.length}/${r.ops.length}</td>
+        <td>${barCell(r.cov, r.cov >= 0.9 ? 'var(--green)' : 'var(--amber)')}</td>
+        <td class="num">${fmt(r.out)}</td><td>${r.ops.filter(o => !o.present).map(o => o.name).join(', ') || '<span class="good">None</span>'}</td></tr>`).join('');
+    $('supTable').innerHTML = `<tr><th>Name</th><th>Role</th><th>Shift</th><th class="num">Reports</th><th>Last 1:1</th><th>Note</th></tr>` +
+      supervisors.filter(s => inShift(s.shift)).map(s => `<tr><td>${s.name}</td><td>${s.role}</td><td>${shiftTag(s.shift)}</td><td class="num">${s.reports || '—'}</td>
+        <td class="${s.note === '1:1 overdue' ? 'bad' : ''}">${s.oneOnOne}</td><td>${s.note}</td></tr>`).join('');
+    const esc = escalations.filter(e => inShift(e.shift));
+    $('escTable').innerHTML = esc.length
+      ? `<tr><th>From</th><th>Issue</th><th>Next step</th><th></th></tr>` +
+        esc.map(e => `<tr><td>${e.from}<br>${shiftTag(e.shift)}</td><td>${e.issue}<br><span style="color:var(--muted);font-size:12.5px">${e.about} · ${e.days}d open</span></td><td>${e.action}</td>
+          <td class="num">${e.resolved ? '<span class="pill ok">Resolved</span>' : `<button class="btn" data-resolve="${escalations.indexOf(e)}">Resolve</button>`}</td></tr>`).join('')
+      : '<tr><td class="empty">No escalations from this shift.</td></tr>';
+    const top = funnel[0][1];
+    $('funnel').innerHTML = funnel.map(([stage, n], i) => {
+      const row = `<div class="funnel-row"><span>${stage}</span><div class="track"><div class="fill" style="width:${(n / top) * 100}%"></div></div><span style="text-align:right">${n}</span></div>`;
+      return row + (i < funnel.length - 1 ? `<div class="drop">↓ ${pct(funnel[i + 1][1] / n)} move on</div>` : '');
+    }).join('') + `<p class="sub" style="margin-top:12px">The working interview is the real filter: it shows who can hold quality on the floor.</p>`;
+    const list = ramp.filter(r => inShift(r.shift));
+    $('rampTable').innerHTML = list.length
+      ? `<tr><th>New operator</th><th>Shift</th><th class="num">Ramp day</th><th class="num">QA</th><th>Toward 5-shift streak</th></tr>` +
+        list.map(r => `<tr><td>${r.name}</td><td>${shiftTag(r.shift)}</td><td class="num">${r.day}</td><td class="num ${r.qa >= QA_BAR ? 'good' : 'warn'}">${pct(r.qa)}</td>
+          <td><div class="barcell"><div class="bar"><span style="width:${r.streak / 5 * 100}%"></span></div><span>${r.streak}/5</span></div></td></tr>`).join('')
+      : '<tr><td class="empty">No one ramping on this shift.</td></tr>';
   }
 
-  // ---------- quality ----------
-  function renderQuality() {
+  // ---------- output ----------
+  function reportText() {
+    const total = SHIFTS.reduce((a, s) => a + weekTotal(s.id), 0);
+    const avgUp = rigs.reduce((a, r) => a + r.uptime, 0) / rigs.length;
+    const qa = operators.reduce((a, o) => a + o.qa, 0) / operators.length;
+    const worst = SHIFTS.map(s => ({ s, ratio: weekTotal(s.id) / (WEEKLY_TARGET / 3) })).sort((a, b) => a.ratio - b.ratio)[0];
+    const lostCam = downtimeLog.filter(d => d.issue === 'Wrist camera dropout').reduce((a, d) => a + d.mins, 0);
+    const hit = total >= WEEKLY_TARGET;
+    return `Site 1 weekly report: Nov 24 – Nov 30
+
+Accepted episodes: ${fmt(total)} vs ${fmt(WEEKLY_TARGET)} target (${pct(total / WEEKLY_TARGET)}). ${hit ? 'Target hit.' : 'Missed by ' + fmt(WEEKLY_TARGET - total) + '.'}
+Rig uptime: ${pct(avgUp, 1)} (goal 95%). QA pass rate: ${pct(qa, 1)} (bar 90%).
+
+${hit ? 'What helped' : 'Why we missed'}:
+- ${worst.s.name} shift finished at ${pct(worst.ratio)} of its share. R-04 wrist camera dropped out twice (${lostCam} min down) and the night QA audit on dishwasher loading came in at 86%.
+- Research's dish rack success criteria (RS-88) are unclear for half-loaded racks, so 8% of those episodes were rejected.
+- Night scorecards arrive ~18h late (DT-41), which leaves supervisors too little time to coach inside 24h.
+
+Next week:
+- Firmware v4.13 on all rigs Tue night; camera harness and actuator spares on order.
+- Re-train Night on dish rack v2 and the scene reset SOP (71% trained).
+- Ask: Research to close RS-88 by Wed; Data/ML to move Night scorecards to start-of-shift.`;
+  }
+  function renderOutput() {
     const ops = operators.filter(o => inShift(o.shift));
+    const shiftsInView = SHIFTS.filter(s => inShift(s.id));
+    const total = shiftsInView.reduce((a, s) => a + weekTotal(s.id), 0);
+    const target = WEEKLY_TARGET * shiftsInView.length / 3;
+    const avgUp = rigs.reduce((a, r) => a + r.uptime, 0) / rigs.length;
+    const qa = ops.reduce((a, o) => a + o.qa, 0) / ops.length;
     const below = ops.filter(o => o.qa < QA_BAR);
-    const done = below.filter(o => o.coached).length;
-    const avg = ops.reduce((a, o) => a + o.qa, 0) / ops.length;
-    $('qaKpis').innerHTML =
-      kpi('QA pass rate, 7 days', pct(avg, 1), `Bar is ${pct(QA_BAR)}`, avg >= QA_BAR ? 'good' : 'bad') +
-      kpi('Below the bar', below.length, `of ${ops.length} operators`, below.length ? 'warn' : 'good') +
-      kpi('Coached in 24h', `${done}/${below.length}`, 'Side by side on the floor', done === below.length ? 'good' : 'warn') +
-      kpi('Re-cert due', ops.filter(o => o.cert === 'Re-cert due').length, 'Two misses in a row');
+    $('outKpis').innerHTML =
+      kpi('Accepted episodes, this week', fmt(total), `${pct(total / target)} of ${fmt(target)} target`, total >= target ? 'good' : total >= target * 0.95 ? 'warn' : 'bad') +
+      kpi('Rig uptime, 7 days', pct(avgUp, 1), 'Goal 95%', avgUp >= 0.95 ? 'good' : 'warn') +
+      kpi('QA pass rate, 7 days', pct(qa, 1), `Bar is ${pct(QA_BAR)}`, qa >= QA_BAR ? 'good' : 'bad') +
+      kpi('Coached within 24h', `${below.filter(o => o.coached).length}/${below.length}`, 'Below the QA bar', below.every(o => o.coached) ? 'good' : 'warn');
+    $('report').textContent = reportText();
     const queue = below.slice().sort((a, b) => b.scorecardHrsAgo - a.scorecardHrsAgo);
     $('qaTable').innerHTML = queue.length
-      ? `<tr><th>Operator</th><th>Shift</th><th class="num">QA, 7 days</th><th class="num">Time left</th><th>Status</th><th></th></tr>` +
-        queue.map(o => {
-          const left = 24 - o.scorecardHrsAgo;
-          const idx = operators.indexOf(o);
-          return `<tr><td>${o.name}</td><td>${shiftTag(o.shift)}</td><td class="num bad">${pct(o.qa, 1)}</td>
-            <td class="num ${left <= 6 && !o.coached ? 'bad' : ''}">${o.coached ? '—' : left + 'h'}</td>
-            <td>${o.coached ? '<span class="pill ok">Coached</span>' : (o.cert === 'Re-cert due' ? '<span class="pill down">Re-cert due</span>' : '<span class="pill maint">Coaching due</span>')}</td>
-            <td class="num"><button class="btn ${o.coached ? 'ghost' : ''}" data-coach="${idx}">${o.coached ? 'Undo' : 'Mark coached'}</button></td></tr>`;
-        }).join('')
+      ? `<tr><th>Operator</th><th>Shift</th><th class="num">QA</th><th class="num">Time left</th><th></th></tr>` +
+        queue.map(o => `<tr><td>${o.name}${o.cert === 'Re-cert due' ? '<br><span class="pill down">Re-cert due</span>' : ''}</td><td>${shiftTag(o.shift)}</td><td class="num bad">${pct(o.qa, 1)}</td>
+          <td class="num ${24 - o.scorecardHrsAgo <= 6 && !o.coached ? 'bad' : ''}">${o.coached ? '—' : (24 - o.scorecardHrsAgo) + 'h'}</td>
+          <td class="num"><button class="btn ${o.coached ? 'ghost' : ''}" data-coach="${operators.indexOf(o)}">${o.coached ? 'Undo' : 'Mark coached'}</button></td></tr>`).join('')
       : '<tr><td class="empty">Everyone in this view is above the bar.</td></tr>';
-    $('opTable').innerHTML = `<tr><th>Operator</th><th>Shift</th><th>Status</th><th class="num">QA, 7 days</th><th>QA vs bar</th><th class="num">Accepted / op-hour</th></tr>` +
-      ops.slice().sort((a, b) => a.qa - b.qa).map(o => `<tr><td>${o.name}</td><td>${shiftTag(o.shift)}</td>
-        <td><span class="pill ${o.cert === 'Certified' ? 'ok' : o.cert === 'Ramp' ? 'info' : 'down'}">${o.cert}</span></td>
-        <td class="num ${o.qa < QA_BAR ? 'bad' : ''}">${pct(o.qa, 1)}</td>
-        <td><div class="bar"><span style="width:${Math.max(0, (o.qa - 0.75) / 0.25) * 100}%;background:${o.qa < QA_BAR ? 'var(--red)' : 'var(--green)'}"></span></div></td>
-        <td class="num">${(o.eph * o.qa).toFixed(2)}</td></tr>`).join('');
+    $('shiftOutTable').innerHTML = `<tr><th>Shift</th><th class="num">Accepted</th><th class="num">Target</th><th>Of target</th></tr>` +
+      shiftsInView.map(s => { const t = weekTotal(s.id), g = WEEKLY_TARGET / 3; return `<tr><td>${shiftTag(s.id)}</td><td class="num">${fmt(t)}</td><td class="num">${fmt(g)}</td><td>${barCell(t / g, t >= g ? 'var(--green)' : 'var(--amber)')}</td></tr>`; }).join('');
   }
 
   // ---------- robots ----------
   function renderRobots() {
     const up = rigs.filter(r => r.status === 'running').length;
     const avgUp = rigs.reduce((a, r) => a + r.uptime, 0) / rigs.length;
-    const openMins = downtimeLog.filter(d => d.open).reduce((a, d) => a + d.mins, 0);
     const repeat = Object.entries(downtimeLog.reduce((a, d) => (a[d.rig] = (a[d.rig] || 0) + 1, a), {})).filter(([, n]) => n > 1);
+    const low = spares.filter(s => s.onHand < s.min);
     $('rbKpis').innerHTML =
       kpi('Rigs running', `${up}/${rigs.length}`, pct(up / rigs.length), up / rigs.length >= 0.9 ? 'good' : 'warn') +
       kpi('Uptime, 7 days', pct(avgUp, 1), 'Average across rigs', avgUp >= 0.95 ? 'good' : 'warn') +
-      kpi('Down now', rigs.filter(r => r.status === 'down').length, `${openMins} min lost so far today`, rigs.some(r => r.status === 'down') ? 'bad' : 'good') +
-      kpi('Repeat failures', repeat.length, repeat.length ? repeat.map(([r]) => r).join(', ') + ' failed twice this week' : 'None this week', repeat.length ? 'warn' : 'good');
+      kpi('Repeat failures', repeat.length, repeat.length ? repeat.map(([r]) => r).join(', ') + ' failed twice this week' : 'None this week', repeat.length ? 'warn' : 'good') +
+      kpi('Spare parts low', low.length, low.length ? low.map(s => s.part).join(', ') : 'All above minimum', low.length ? 'bad' : 'good');
     $('rigGrid').innerHTML = rigs.map((r, i) => `<div class="rig ${r.status === 'running' ? '' : r.status}">
         <div class="id">${r.id}<span class="pill ${r.status === 'running' ? 'ok' : r.status}">${r.status === 'running' ? 'Running' : r.status === 'down' ? 'Down' : 'Maintenance'}</span></div>
         <div class="meta">${r.status === 'running' ? `Uptime ${pct(r.uptime, 1)}` : `${r.reason}<br>for ${r.since}`}</div>
@@ -510,52 +778,93 @@
       </div>`).join('');
     $('dtTable').innerHTML = `<tr><th>Date</th><th>Rig</th><th>Issue</th><th class="num">Minutes</th><th>Fix</th><th>Status</th></tr>` +
       downtimeLog.map(d => `<tr><td>${d.date}</td><td>${d.rig}</td><td>${d.issue}</td><td class="num">${d.mins}</td><td>${d.fix}</td><td><span class="pill ${d.open ? 'down' : 'ok'}">${d.open ? 'Open' : 'Closed'}</span></td></tr>`).join('');
+    $('spareTable').innerHTML = `<tr><th>Part</th><th class="num">On hand</th><th class="num">Minimum</th><th>Lead time</th><th></th></tr>` +
+      spares.map((s, i) => `<tr><td>${s.part}</td><td class="num ${s.onHand < s.min ? 'bad' : ''}">${s.onHand}</td><td class="num">${s.min}</td><td>${s.lead}</td>
+        <td class="num">${s.onHand >= s.min ? '<span class="pill ok">OK</span>' : s.ordered ? '<span class="pill info">Ordered</span>' : `<button class="btn" data-order="${i}">Reorder</button>`}</td></tr>`).join('');
+    $('upgTable').innerHTML = `<tr><th>Upgrade</th><th>When</th><th>Progress</th></tr>` +
+      upgrades.map(u => `<tr><td>${u.what}</td><td>${u.when}</td><td><div class="barcell"><div class="bar"><span style="width:${u.done / u.total * 100}%"></span></div><span>${u.done}/${u.total}</span></div></td></tr>`).join('');
+  }
+
+  // ---------- process ----------
+  function renderProcess() {
+    const avgTrained = sops.reduce((a, s) => a + s.trained, 0) / sops.length;
+    const gaps = audits.map(a => Math.max(a.day, a.swing, a.night) - Math.min(a.day, a.swing, a.night));
+    const pbDone = playbook.filter(p => p.done).length;
+    $('prKpis').innerHTML =
+      kpi('SOPs trained', pct(avgTrained), 'Average on latest versions', avgTrained >= 0.9 ? 'good' : 'warn') +
+      kpi('Biggest shift gap', (Math.max(...gaps) * 100).toFixed(0) + ' pts', 'Dishwasher loading, Night vs Day', Math.max(...gaps) > 0.05 ? 'warn' : 'good') +
+      kpi('In training now', programs.reduce((a, p) => a + (p.people < 30 ? p.people : 0), 0), 'Onboarding, re-cert and leads') +
+      kpi('Site 2 playbook', `${pbDone}/${playbook.length}`, pct(pbDone / playbook.length) + ' complete');
+    $('sopTable').innerHTML = `<tr><th>SOP</th><th>Version</th><th>Updated</th><th>Trained</th></tr>` +
+      sops.map(s => `<tr><td>${s.name}</td><td>${s.ver}</td><td>${s.updated}</td><td>${barCell(s.trained, s.trained >= 0.9 ? 'var(--green)' : 'var(--amber)')}</td></tr>`).join('');
+    const cell = v => `<td class="num ${v < QA_BAR ? 'bad' : ''}">${pct(v)}</td>`;
+    $('auditTable').innerHTML = `<tr><th>Task</th><th class="num">Day</th><th class="num">Swing</th><th class="num">Night</th><th class="num">Gap</th></tr>` +
+      audits.map((a, i) => `<tr><td>${a.task}</td>${cell(a.day)}${cell(a.swing)}${cell(a.night)}<td class="num ${gaps[i] > 0.05 ? 'warn' : ''}">${(gaps[i] * 100).toFixed(0)} pts</td></tr>`).join('');
+    $('progTable').innerHTML = `<tr><th>Program</th><th>Length</th><th class="num">People</th><th>Run by</th></tr>` +
+      programs.map(p => `<tr><td>${p.name}</td><td>${p.length}</td><td class="num">${p.people}</td><td>${p.owner}</td></tr>`).join('');
+    $('pbSub').textContent = `Built from what worked at Site 1. ${pbDone} of ${playbook.length} steps done.`;
+    $('playbook').innerHTML = playbook.map((p, i) => `<li><input type="checkbox" data-pb="${i}" ${p.done ? 'checked' : ''} aria-label="${p.item}"><span class="${p.done ? 'done' : ''}">${p.item}</span><span class="owner">${p.owner}</span></li>`).join('');
   }
 
   // ---------- safety ----------
   function renderSafety() {
     const list = incidents.filter(i => inShift(i.shift));
-    const lastInjury = new Date(2026, 10, 12);
-    const daysSince = Math.round((TODAY - lastInjury) / 86400000);
-    const avgTrained = sops.reduce((a, s) => a + s.trained, 0) / sops.length;
+    const daysSince = Math.round((TODAY - new Date(2026, 10, 12)) / 86400000);
     $('sfKpis').innerHTML =
       kpi('Days since last injury', daysSince, 'Minor injury on Nov 12', 'good') +
       kpi('Open incidents', list.filter(i => i.status === 'Open').length, 'Needs a closing action', list.some(i => i.status === 'Open') ? 'bad' : 'good') +
       kpi('Near misses, 30 days', list.filter(i => i.type === 'Near miss').length, 'Reported is good: keep them coming') +
-      kpi('SOP training', pct(avgTrained), 'Average on latest versions', avgTrained >= 0.9 ? 'good' : 'warn');
+      kpi('Compliance checks passing', `${compliance.filter(c => c.ok).length}/${compliance.length}`, 'Robot safety and data handling', compliance.every(c => c.ok) ? 'good' : 'warn');
     $('incTable').innerHTML = list.length
       ? `<tr><th>Date</th><th>Shift</th><th>Type</th><th>What happened</th><th>Action</th><th>Status</th></tr>` +
-        list.map((i) => `<tr><td>${i.date}</td><td>${shiftTag(i.shift)}</td><td>${i.type}</td><td>${i.what}</td><td>${i.action}</td>
+        list.map(i => `<tr><td>${i.date}</td><td>${shiftTag(i.shift)}</td><td>${i.type}</td><td>${i.what}</td><td>${i.action}</td>
           <td>${i.status === 'Open' ? `<button class="btn" data-close="${incidents.indexOf(i)}">Close</button>` : '<span class="pill ok">Closed</span>'}</td></tr>`).join('')
       : '<tr><td class="empty">No incidents on this shift in the last 30 days.</td></tr>';
-    $('sopTable').innerHTML = `<tr><th>SOP</th><th>Version</th><th>Updated</th><th>Trained</th></tr>` +
-      sops.map(s => `<tr><td>${s.name}</td><td>${s.ver}</td><td>${s.updated}</td>
-        <td><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="flex:1"><span style="width:${s.trained * 100}%;background:${s.trained >= 0.9 ? 'var(--green)' : 'var(--amber)'}"></span></div><span class="${s.trained >= 0.9 ? '' : 'warn'}">${pct(s.trained)}</span></div></td></tr>`).join('');
+    $('compTable').innerHTML = `<tr><th>Check</th><th>How often</th><th>Last done</th><th>Result</th></tr>` +
+      compliance.map(c => `<tr><td>${c.check}</td><td>${c.freq}</td><td>${c.last}</td><td><span class="pill ${c.ok ? 'ok' : 'maint'}">${c.ok ? 'Pass' : 'Action'}</span> ${c.ok ? '' : c.result}</td></tr>`).join('');
   }
 
-  // ---------- hiring ----------
-  function renderHiring() {
-    const top = funnel[0][1];
-    $('funnel').innerHTML = funnel.map(([stage, n], i) => {
-      const row = `<div class="funnel-row"><span>${stage}</span><div class="track"><div class="fill" style="width:${(n / top) * 100}%"></div></div><span class="num" style="text-align:right">${n}</span></div>`;
-      const drop = i < funnel.length - 1 ? `<div class="drop">↓ ${pct(funnel[i + 1][1] / n)} move on</div>` : '';
-      return row + drop;
-    }).join('') + `<p class="sub" style="margin-top:12px">${pct(funnel[4][1] / top, 1)} of applicants start a ramp. The working interview is the real filter: it shows who can hold quality on the floor.</p>`;
-    const list = ramp.filter(r => inShift(r.shift));
-    $('rampTable').innerHTML = list.length
-      ? `<tr><th>New operator</th><th>Shift</th><th class="num">Ramp day</th><th class="num">QA</th><th>Toward 5-shift streak</th></tr>` +
-        list.map(r => `<tr><td>${r.name}</td><td>${shiftTag(r.shift)}</td><td class="num">${r.day}</td><td class="num ${r.qa >= QA_BAR ? 'good' : 'warn'}">${pct(r.qa)}</td>
-          <td><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="flex:1"><span style="width:${r.streak / 5 * 100}%"></span></div><span>${r.streak}/5</span></div></td></tr>`).join('')
-      : '<tr><td class="empty">No one ramping on this shift.</td></tr>';
+  // ---------- cross-team ----------
+  function renderTeams() {
+    const open = issues.filter(i => i.status !== 'Closed');
+    $('tmKpis').innerHTML =
+      kpi('Open issues', open.length, 'Across 4 teams', open.length > 3 ? 'warn' : '') +
+      kpi('Waiting on other teams', issues.filter(i => i.status === 'Waiting on them').length, 'Follow up in their standup', 'warn') +
+      kpi('Rollouts in progress', rollouts.filter(r => r.stage < 3).length, 'Pilot or training') +
+      kpi('Live this month', rollouts.filter(r => r.stage === 3).length, 'On every shift', 'good');
+    const stCls = s => s === 'Closed' ? 'ok' : s === 'Waiting on them' ? 'maint' : 'info';
+    $('issueTable').innerHTML = `<tr><th>ID</th><th>Team</th><th>Issue</th><th>Raised</th><th>Owner</th><th>Floor impact</th><th>Status</th></tr>` +
+      issues.map(i => `<tr><td>${i.id}</td><td>${i.team}</td><td>${i.issue}</td><td>${i.raised}</td><td>${i.owner}</td><td>${i.impact}</td><td><span class="pill ${stCls(i.status)}">${i.status}</span></td></tr>`).join('');
+    $('rollTable').innerHTML = `<tr><th>Rollout</th><th>From</th>${STAGES.map(s => `<th>${s}</th>`).join('')}<th>Note</th><th></th></tr>` +
+      rollouts.map((r, i) => `<tr><td>${r.what}</td><td>${r.team}</td>${STAGES.map((_, k) => `<td>${k < r.stage ? '<span class="good">✓</span>' : k === r.stage ? '<span class="pill info">Now</span>' : '<span style="color:var(--line)">●</span>'}</td>`).join('')}<td>${r.note}</td>
+        <td class="num">${r.stage < 3 ? `<button class="btn ghost" data-advance="${i}">Advance</button>` : ''}</td></tr>`).join('');
+  }
+
+  // ---------- facilities ----------
+  function renderFacilities() {
+    const t = budgetTotals();
+    const totalEp = days.slice(-14).reduce((a, d) => a + SHIFTS.reduce((b, s) => b + d.byShift[s.id], 0), 0) / 14 * 30;
+    $('fcKpis').innerHTML =
+      kpi('November spend', usd(t.actual), `${pct(t.actual / t.plan)} of ${usd(t.plan)} plan`, t.actual > t.plan ? 'warn' : 'good') +
+      kpi('Cost per accepted episode', '$' + (t.actual / totalEp).toFixed(2), `~${fmt(totalEp)} episodes this month`) +
+      kpi('Over budget', budget.filter(b => b.actual > b.plan).length, budget.filter(b => b.actual > b.plan * 1.1).map(b => b.cat).join(', '), 'warn') +
+      kpi('Vendor renewals, 90 days', vendors.filter(v => /Jan|Feb/.test(v.renews)).length, 'Staffing agency first');
+    $('budgetTable').innerHTML = `<tr><th>Category</th><th class="num">Plan</th><th class="num">Actual</th><th class="num">Variance</th><th>Spent of plan</th></tr>` +
+      budget.map(b => { const v = b.actual - b.plan; return `<tr><td>${b.cat}</td><td class="num">${usd(b.plan)}</td><td class="num">${usd(b.actual)}</td>
+        <td class="num ${v > 0 ? 'bad' : v < 0 ? 'good' : ''}">${v > 0 ? '+' : v < 0 ? '−' : ''}${usd(Math.abs(v))}</td><td>${barCell(b.actual / b.plan, b.actual > b.plan ? 'var(--red)' : 'var(--green)')}</td></tr>`; }).join('') +
+      `<tr><td><b>Total</b></td><td class="num"><b>${usd(t.plan)}</b></td><td class="num"><b>${usd(t.actual)}</b></td><td class="num ${t.actual > t.plan ? 'bad' : 'good'}"><b>${t.actual > t.plan ? '+' : '−'}${usd(Math.abs(t.actual - t.plan))}</b></td><td></td></tr>`;
+    $('vendorTable').innerHTML = `<tr><th>Vendor</th><th>What</th><th>Renews</th><th>Status</th></tr>` +
+      vendors.map(v => `<tr><td>${v.name}</td><td>${v.what}</td><td>${v.renews}</td><td><span class="pill ${v.status === 'On track' ? 'ok' : 'maint'}">${v.status}</span></td></tr>`).join('');
+    $('supplyTable').innerHTML = `<tr><th>Item</th><th class="num">Qty</th><th>Status</th><th>ETA</th></tr>` +
+      supplies.map(s => `<tr><td>${s.item}</td><td class="num">${s.qty}</td><td><span class="pill ${s.status === 'Delivered' ? 'ok' : 'info'}">${s.status}</span></td><td>${s.eta}</td></tr>`).join('');
   }
 
   // ---------- planner ----------
-  const plan = { target: 7000, eph: 0, qa: 0, att: 0, hrs: HOURS, days: 7 };
+  const plan = { target: WEEKLY_TARGET, eph: 0, qa: 0, att: 0, hrs: HOURS, days: 7 };
   (function initPlan() {
-    const ops = operators;
-    plan.eph = +(ops.reduce((a, o) => a + o.eph, 0) / ops.length).toFixed(1);
-    plan.qa = Math.round(ops.reduce((a, o) => a + o.qa, 0) / ops.length * 100);
-    plan.att = Math.round(ops.filter(o => o.present).length / ops.length * 100);
+    plan.eph = +(operators.reduce((a, o) => a + o.eph, 0) / operators.length).toFixed(1);
+    plan.qa = Math.round(operators.reduce((a, o) => a + o.qa, 0) / operators.length * 100);
+    plan.att = Math.round(operators.filter(o => o.present).length / operators.length * 100);
     const map = { inTarget: 'target', inEph: 'eph', inQa: 'qa', inAtt: 'att', inHrs: 'hrs', inDays: 'days' };
     Object.entries(map).forEach(([id, key]) => {
       const el = $(id); el.value = plan[key];
@@ -564,13 +873,9 @@
   })();
   function renderPlanner() {
     const perOpShift = plan.hrs * plan.eph * (plan.qa / 100);
-    const opShiftsWeek = plan.target / perOpShift;
-    const perShiftDay = opShiftsWeek / (3 * plan.days);
+    const perShiftDay = plan.target / perOpShift / (3 * plan.days);
     const schedule = Math.ceil(perShiftDay / (plan.att / 100));
-    const rows = SHIFTS.map(s => {
-      const roster = operators.filter(o => o.shift === s.id && o.cert !== 'Ramp').length;
-      return { s, roster, gap: roster - schedule };
-    });
+    const rows = SHIFTS.map(s => { const roster = operators.filter(o => o.shift === s.id && o.cert !== 'Ramp').length; return { s, roster, gap: roster - schedule }; });
     const totalGap = rows.reduce((a, r) => a + Math.min(0, r.gap), 0);
     $('planOut').innerHTML =
       `<div class="grid half" style="margin-bottom:12px">
@@ -587,22 +892,34 @@
   // ---------- actions ----------
   document.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
-    if (t.dataset.go) { state.tab = t.dataset.go; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-    if (t.dataset.coach) { const o = operators[+t.dataset.coach]; o.coached = !o.coached; render(); }
-    if (t.dataset.fix) {
-      const r = rigs[+t.dataset.fix]; r.status = 'running'; r.uptime = Math.min(0.99, r.uptime + 0.02);
-      downtimeLog.filter(d => d.rig === r.id && d.open).forEach(d => d.open = false);
-      render();
-    }
-    if (t.dataset.close) { incidents[+t.dataset.close].status = 'Closed'; render(); }
+    const d = t.dataset;
+    if (d.go) { state.tab = d.go; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (d.coach) { const o = operators[+d.coach]; o.coached = !o.coached; }
+    else if (d.fix) { const r = rigs[+d.fix]; r.status = 'running'; r.uptime = Math.min(0.99, r.uptime + 0.02); downtimeLog.filter(x => x.rig === r.id && x.open).forEach(x => x.open = false); }
+    else if (d.close) incidents[+d.close].status = 'Closed';
+    else if (d.resolve) escalations[+d.resolve].resolved = true;
+    else if (d.order) spares[+d.order].ordered = true;
+    else if (d.advance) rollouts[+d.advance].stage = Math.min(3, rollouts[+d.advance].stage + 1);
+    else return;
+    render();
+  });
+  document.addEventListener('change', e => {
+    if (e.target.dataset.pb !== undefined) { playbook[+e.target.dataset.pb].done = e.target.checked; render(); }
+  });
+  $('copyReport').addEventListener('click', async () => {
+    const b = $('copyReport');
+    try { await navigator.clipboard.writeText(reportText()); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy'; }
+    setTimeout(() => (b.textContent = 'Copy report'), 1600);
   });
 
+  const RENDER = { overview: renderOverview, people: renderPeople, output: renderOutput, robots: renderRobots, process: renderProcess, safety: renderSafety, teams: renderTeams, facilities: renderFacilities, planner: renderPlanner };
   function render() {
     document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === state.tab));
     document.querySelectorAll('#shiftSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.shift === state.shift));
     document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'p-' + state.tab));
-    $('shiftSeg').style.visibility = (state.tab === 'robots' || state.tab === 'planner') ? 'hidden' : 'visible';
-    ({ overview: renderOverview, staffing: renderStaffing, quality: renderQuality, robots: renderRobots, safety: renderSafety, hiring: renderHiring, planner: renderPlanner })[state.tab]();
+    $('shiftSeg').style.visibility = SHIFT_TABS.includes(state.tab) ? 'visible' : 'hidden';
+    RENDER[state.tab]();
   }
   render();
 })();
