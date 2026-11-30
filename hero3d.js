@@ -26,6 +26,7 @@ const POSE = {
 }
 
 function start() {
+  window.__hero3dStarted = true
   if (!canvas || !stage) return
   let renderer
   try {

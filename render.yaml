@@ -1,0 +1,19 @@
+# Render Blueprint: hosts this portfolio as a static site.
+# GitHub Pages serves the same files at https://timhfleet.github.io/tim.robot.projects/
+services:
+  - type: web
+    name: tim-robot-portfolio
+    runtime: static
+    buildCommand: echo "Static site, nothing to build"
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin

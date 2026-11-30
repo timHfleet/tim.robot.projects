@@ -302,8 +302,28 @@ main > section { width: min(var(--max), calc(100% - 2rem)); margin: 0 auto; }
   .timeline > li::before { left: 0; }
   .when { text-align: left; }
 }
+.menu-btn { display: none; }
 @media (max-width: 600px) {
+  .menu-btn {
+    display: grid; align-content: center; gap: 5px; order: 3;
+    width: 42px; height: 42px; padding: 0 10px; margin-left: 0.25rem;
+    background: transparent; border: 1px solid var(--line); border-radius: 10px; cursor: pointer;
+  }
+  .menu-btn span { display: block; height: 2px; background: var(--text); border-radius: 2px; transition: transform 0.2s ease, opacity 0.2s ease; }
+  .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav { flex-wrap: wrap; }
+  .nav nav { margin-left: auto; gap: 0; }
   .nav nav a:not(.btn) { display: none; }
+  .nav nav.open {
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: 0.5rem 1rem 1rem; background: rgba(10, 15, 26, 0.97);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav nav.open a:not(.btn) { display: block; padding: 0.8rem 0.25rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--line); }
+  .nav nav.open .btn { margin-top: 0.85rem; justify-content: center; text-align: center; }
   .brand-name { display: none; }
   .skills { grid-template-columns: 1fr; }
   .project { padding: 1rem; }
