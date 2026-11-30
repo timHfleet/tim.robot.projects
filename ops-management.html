@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ops Management Demo · Timothy Herrera</title>
-<meta name="description" content="A one-page demo of how a site operations manager runs a robot data collection site: people, output, robots and equipment, process, safety, cross-team work, and facilities and budget.">
+<title>Ops Management Capabilities · Timothy Herrera</title>
+<meta name="description" content="What Timothy Herrera does on a robot data collection floor: shift operations, team leadership, data quality, robot fleet care, SOPs, safety, cross-team communication and site logistics.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ops Management Demo · Timothy Herrera">
-<meta property="og:description" content="How a site operations manager runs a robot data collection site across every shift: people, output, robots, process, safety, cross-team work and budget.">
+<meta property="og:title" content="Ops Management Capabilities · Timothy Herrera">
+<meta property="og:description" content="What I do on a robot data collection floor, from shift start to handoff: people, data quality, a 150-robot fleet, SOPs, safety and the teams around it.">
 <meta property="og:url" content="https://timhfleet.github.io/tim.robot.projects/ops-management.html">
 <meta property="og:image" content="https://timhfleet.github.io/tim.robot.projects/assets/ops-management.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,141 +19,107 @@
 <style>
   :root {
     --bg: #0a0f1a; --bg-2: #0f1626; --card: #121b2d; --line: #1e2a42;
-    --text: #e6ebf4; --muted: #94a3b8; --cyan: #22d3ee; --orange: #f97316;
-    --green: #34d399; --red: #f87171; --amber: #fbbf24;
-    --day: #22d3ee; --swing: #a78bfa; --night: #f97316;
+    --text: #e6ebf4; --muted: #94a3b8; --soft: #c3cddd; --cyan: #22d3ee; --orange: #f97316; --violet: #a78bfa;
     --radius: 14px; color-scheme: dark;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0; color: var(--text);
-    background: radial-gradient(900px 500px at 85% -10%, rgba(34,211,238,.08), transparent 60%), var(--bg);
-    font: 15px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(34,211,238,.08), transparent 60%),
+      radial-gradient(700px 500px at -10% 40%, rgba(249,115,22,.05), transparent 60%),
+      var(--bg);
+    font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   a { color: var(--cyan); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; margin: 0; line-height: 1.2; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 60px; }
+  h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; margin: 0; line-height: 1.15; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
   header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; flex-wrap: wrap; }
   .back { font-size: 14px; color: var(--muted); }
-  .badge { font: 500 12px "JetBrains Mono", monospace; color: var(--amber); border: 1px solid rgba(251,191,36,.35); background: rgba(251,191,36,.08); padding: 3px 9px; border-radius: 99px; }
+  .top-links { display: flex; gap: 8px; flex-wrap: wrap; }
 
-  .title { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin: 6px 0 18px; }
-  .title h1 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); letter-spacing: -.01em; }
-  .title p { margin: 6px 0 0; color: var(--muted); max-width: 660px; }
-  .site-meta { font: 500 13px "JetBrains Mono", monospace; color: var(--muted); text-align: right; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: 500 14px Inter, sans-serif; color: #04121a; background: var(--cyan); border: 1px solid transparent; border-radius: 10px; padding: 9px 15px; white-space: nowrap; }
+  .btn:hover { text-decoration: none; background: #67e8f9; }
+  .btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+  .btn.ghost:hover { background: var(--card); }
+  .btn.small { padding: 6px 11px; font-size: 13px; }
 
-  .controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 5; background: rgba(10,15,26,.92); backdrop-filter: blur(6px); padding: 10px 0; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
-  .tabs, .seg { display: flex; gap: 4px; flex-wrap: wrap; }
-  .tabs button, .seg button {
-    font: 500 14px Inter, sans-serif; color: var(--muted); background: transparent;
-    border: 1px solid transparent; border-radius: 9px; padding: 7px 11px; cursor: pointer;
+  .eyebrow { margin: 0 0 10px; color: var(--cyan); font: 500 12.5px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+  .hero { padding: 40px 0 28px; }
+  .hero h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); letter-spacing: -.02em; max-width: 820px; }
+  .hero h1 span { background: linear-gradient(90deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { color: var(--soft); max-width: 720px; font-size: 1.08rem; margin: 16px 0 0; }
+
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 30px 0 10px; }
+  .fact { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .fact b { display: block; font: 700 30px "Space Grotesk", sans-serif; color: #fff; }
+  .fact span { color: var(--muted); font-size: 14px; }
+
+  section { padding: 44px 0 10px; }
+  .section-head { margin-bottom: 22px; }
+  .section-head h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -.01em; }
+  .section-head p { color: var(--muted); margin: 8px 0 0; max-width: 720px; }
+
+  /* A shift, start to finish */
+  .shift { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
+  .shift::before { content: ""; position: absolute; left: 10%; right: 10%; top: 21px; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--violet), var(--orange)); opacity: .55; }
+  .shift li { position: relative; padding: 0 10px; text-align: center; }
+  .shift .dot { width: 44px; height: 44px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-2); border: 2px solid var(--cyan); font: 700 15px "Space Grotesk", sans-serif; position: relative; z-index: 1; }
+  .shift li:nth-child(2) .dot { border-color: #5fc0f0; }
+  .shift li:nth-child(3) .dot { border-color: var(--violet); }
+  .shift li:nth-child(4) .dot { border-color: #d08fb4; }
+  .shift li:nth-child(5) .dot { border-color: var(--orange); }
+  .shift h3 { font-size: 16px; margin-bottom: 6px; }
+  .shift p { color: var(--muted); font-size: 14px; margin: 0; line-height: 1.5; }
+
+  /* Capabilities */
+  .caps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .cap { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; display: flex; flex-direction: column; }
+  .cap-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .icon { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: rgba(34,211,238,.1); border: 1px solid rgba(34,211,238,.25); }
+  .icon svg { width: 22px; height: 22px; stroke: var(--cyan); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .cap h3 { font-size: 18px; }
+  .cap h3 .num { color: var(--muted); font: 500 13px "JetBrains Mono", monospace; margin-right: 8px; }
+  .cap .lede { color: var(--soft); margin: 0 0 12px; }
+  .cap ul { margin: 0 0 14px; padding-left: 1.1rem; color: var(--soft); font-size: 15px; }
+  .cap li { margin-bottom: 6px; }
+  .floor { margin-top: auto; border-left: 3px solid var(--orange); background: rgba(249,115,22,.06); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 14px; color: var(--soft); }
+  .floor b { color: var(--orange); font: 500 11.5px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; display: block; margin-bottom: 2px; }
+
+  /* Tools */
+  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .tool { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .tool h3 { font-size: 15px; margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+  .chips li { font: 500 12.5px "JetBrains Mono", monospace; color: var(--soft); background: var(--bg-2); border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; }
+
+  .cta { margin: 50px 0 0; background: linear-gradient(135deg, rgba(34,211,238,.1), rgba(167,139,250,.08)); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .cta h2 { font-size: 1.5rem; }
+  .cta p { color: var(--soft); margin: 6px 0 0; max-width: 560px; }
+  .cta .links { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  footer { color: var(--muted); font-size: 13px; margin: 40px 0 0; border-top: 1px solid var(--line); padding: 18px 0 40px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .facts { grid-template-columns: repeat(2, 1fr); }
+    .caps { grid-template-columns: 1fr; }
+    .tools { grid-template-columns: 1fr 1fr; }
+    .shift { grid-template-columns: 1fr; gap: 18px; }
+    .shift::before { left: 21px; right: auto; top: 10px; bottom: 10px; width: 2px; height: auto; background: linear-gradient(180deg, var(--cyan), var(--violet), var(--orange)); }
+    .shift li { display: grid; grid-template-columns: 44px 1fr; gap: 0 14px; text-align: left; padding: 0; }
+    .shift .dot { margin: 0; grid-row: span 2; }
   }
-  .tabs button:hover, .seg button:hover { color: var(--text); background: var(--bg-2); }
-  .tabs button[aria-selected="true"] { color: var(--text); background: var(--card); border-color: var(--line); }
-  .seg { background: var(--bg-2); border: 1px solid var(--line); border-radius: 11px; padding: 3px; }
-  .seg button[aria-pressed="true"] { background: var(--card); color: var(--text); }
-  .seg .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
-
-  .panel { display: none; }
-  .panel.active { display: block; }
-  .lead { color: var(--muted); margin: 0 0 16px; max-width: 800px; }
-
-  .grid { display: grid; gap: 14px; }
-  .kpis { grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); margin-bottom: 14px; }
-  .two { grid-template-columns: 1.6fr 1fr; }
-  .half { grid-template-columns: 1fr 1fr; }
-  .stack > * + * { margin-top: 14px; }
-  @media (max-width: 860px) { .two, .half { grid-template-columns: 1fr; } }
-
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
-  .card h3 { font-size: 15px; margin-bottom: 4px; }
-  .card .sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
-  .kpi .label { color: var(--muted); font-size: 13px; }
-  .kpi .val { font: 600 28px "Space Grotesk", sans-serif; margin: 4px 0 2px; }
-  .kpi .note { font-size: 12.5px; color: var(--muted); }
-  .good { color: var(--green); } .bad { color: var(--red); } .warn { color: var(--amber); }
-
-  .roles { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); margin-bottom: 14px; }
-  .role { text-align: left; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
-  .role:hover { border-color: rgba(34,211,238,.5); }
-  .role .rh { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .role .rn { font: 600 15px "Space Grotesk", sans-serif; }
-  .role .rd { color: var(--muted); font-size: 13px; line-height: 1.45; }
-  .role .rs { font-size: 12.5px; margin-top: auto; padding-top: 4px; }
-
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th { text-align: left; color: var(--muted); font-weight: 500; font-size: 12.5px; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-  td { padding: 8px; border-bottom: 1px solid rgba(30,42,66,.6); vertical-align: middle; }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-  tr:last-child td { border-bottom: 0; }
-  .scroll { overflow-x: auto; }
-
-  .pill { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); white-space: nowrap; }
-  .pill.ok { color: var(--green); border-color: rgba(52,211,153,.35); background: rgba(52,211,153,.08); }
-  .pill.down { color: var(--red); border-color: rgba(248,113,113,.35); background: rgba(248,113,113,.08); }
-  .pill.maint { color: var(--amber); border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.08); }
-  .pill.info { color: var(--cyan); border-color: rgba(34,211,238,.35); background: rgba(34,211,238,.08); }
-  .shift-tag { font-size: 12px; font-weight: 500; white-space: nowrap; }
-
-  .btn { font: 500 13px Inter, sans-serif; color: #04121a; background: var(--cyan); border: 0; border-radius: 8px; padding: 6px 11px; cursor: pointer; white-space: nowrap; }
-  .btn:hover { filter: brightness(1.1); }
-  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
-
-  .bar { height: 8px; border-radius: 99px; background: var(--bg-2); overflow: hidden; min-width: 70px; }
-  .bar > span { display: block; height: 100%; border-radius: 99px; background: var(--cyan); }
-  .barcell { display: flex; gap: 8px; align-items: center; }
-  .barcell .bar { flex: 1; }
-
-  .rigs { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-  .rig { background: var(--bg-2); border: 1px solid var(--line); border-radius: 11px; padding: 12px; }
-  .rig .id { font: 600 16px "Space Grotesk", sans-serif; display: flex; justify-content: space-between; align-items: center; }
-  .rig .meta { color: var(--muted); font-size: 12.5px; margin: 6px 0 8px; min-height: 36px; }
-  .rig.down { border-color: rgba(248,113,113,.45); }
-  .rig.maint { border-color: rgba(251,191,36,.45); }
-
-  .funnel-row { display: grid; grid-template-columns: 140px 1fr 44px; gap: 10px; align-items: center; margin: 8px 0; font-size: 14px; }
-  .funnel-row .track { height: 24px; background: var(--bg-2); border-radius: 7px; overflow: hidden; }
-  .funnel-row .fill { height: 100%; background: linear-gradient(90deg, rgba(34,211,238,.85), rgba(34,211,238,.45)); border-radius: 7px; }
-  .drop { color: var(--muted); font-size: 12px; padding-left: 150px; margin: -4px 0 2px; }
-
-  .report { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 14px; white-space: pre-wrap; line-height: 1.6; }
-  .checklist { list-style: none; padding: 0; margin: 0; }
-  .checklist li { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-bottom: 1px solid rgba(30,42,66,.6); font-size: 14px; }
-  .checklist li:last-child { border-bottom: 0; }
-  .checklist input { margin-top: 3px; accent-color: var(--cyan); width: 16px; height: 16px; }
-  .checklist .done { color: var(--muted); text-decoration: line-through; }
-  .checklist .owner { margin-left: auto; color: var(--muted); font-size: 12.5px; white-space: nowrap; }
-
-  .planner label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-  .planner input { width: 100%; margin-top: 4px; font: 500 15px Inter, sans-serif; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
-  .planner input:focus { outline: 2px solid var(--cyan); outline-offset: 1px; }
-  .big { font: 600 34px "Space Grotesk", sans-serif; }
-
-  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
-  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
-  svg text { font-family: Inter, sans-serif; }
-  .empty { color: var(--muted); font-size: 14px; padding: 10px 0; }
-  footer { color: var(--muted); font-size: 13px; margin-top: 30px; border-top: 1px solid var(--line); padding-top: 16px; }
-
-  .seg[hidden] { display: none; }
-  @media (max-width: 860px) {
-    .controls { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
-    .tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; min-width: 0; scrollbar-width: none; -webkit-overflow-scrolling: touch;
-      mask-image: linear-gradient(90deg, #000 90%, transparent); }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tabs button { flex: 0 0 auto; }
-    .seg { align-self: flex-start; }
-  }
-  @media (max-width: 640px) {
-    .kpis { grid-template-columns: 1fr 1fr; }
-    .controls { position: static; }
-    .site-meta { text-align: left; }
-    .kpi .val { font-size: 24px; }
-    .funnel-row { grid-template-columns: 110px 1fr 36px; }
-    .drop { padding-left: 120px; }
+  @media (max-width: 560px) {
+    .tools { grid-template-columns: 1fr; }
+    .fact b { font-size: 26px; }
+    .cap { padding: 18px; }
+    .cta { padding: 22px; }
+    .top-links .btn.ghost { display: none; }
   }
 </style>
 </head>
@@ -161,789 +127,200 @@
 <div class="wrap">
   <header class="top">
     <a class="back" href="./#projects">← Back to Timothy's portfolio</a>
-    <span class="badge">Demo · sample data</span>
+    <div class="top-links">
+      <a class="btn small ghost" href="https://linkedin.com/in/timothy-herrera" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn small" href="assets/Timothy_Herrera_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </div>
   </header>
 
-  <div class="title">
-    <div>
-      <h1>Ops Management Demo</h1>
-      <p>Everything a site operations manager owns at a robot data collection site, across every shift: people, output, robots, process, safety, the teams they work with, and the budget.</p>
-    </div>
-    <div class="site-meta" id="siteMeta"></div>
+  <div class="hero">
+    <p class="eyebrow">Ops management capabilities</p>
+    <h1>What I do on a <span>robot data collection floor</span>.</h1>
+    <p>As Operations Coordinator &amp; Shift Supervisor at The Bot Company, an AI robotics company in San Francisco building a general-purpose home robot, I ran day-to-day floor operations for the robot data collection team. This page explains how I run a floor: the people, the robots, the data, and everything that keeps them working together.</p>
   </div>
 
-  <noscript><div class="card" style="margin-bottom:16px">This demo needs JavaScript to show its sample data. Turn it on, or see the <a href="./#ops-management">project summary</a>.</div></noscript>
-
-  <div class="controls">
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <div class="seg" id="shiftSeg" aria-label="Filter by shift"></div>
+  <div class="facts" aria-label="At a glance">
+    <div class="fact"><b>150</b><span>humanoid robots kept deploy-ready</span></div>
+    <div class="fact"><b>70+</b><span>operators trained and onboarded</span></div>
+    <div class="fact"><b>7 months</b><span>from operator to shift supervisor</span></div>
+    <div class="fact"><b>100+</b><span>person site: facilities and logistics</span></div>
   </div>
 
-  <!-- Overview -->
-  <section class="panel" id="p-overview" role="tabpanel">
-    <div class="grid kpis" id="ovKpis"></div>
-    <div class="grid two">
-      <div class="card">
-        <h3>Accepted episodes, last 14 days</h3>
-        <p class="sub">Stacked by shift against the daily target. Accepted = passed QA and usable for training.</p>
-        <div id="ovChart"></div>
-        <div class="legend" id="ovLegend"></div>
-      </div>
-      <div class="card">
-        <h3>Needs your attention</h3>
-        <p class="sub">Pulled from every area, most urgent first.</p>
-        <div id="ovAlerts"></div>
-      </div>
+  <section aria-labelledby="shift-title">
+    <div class="section-head">
+      <p class="eyebrow">A shift, start to finish</p>
+      <h2 id="shift-title">How I run a shift</h2>
+      <p>The rhythm I keep so operators can focus on collecting good data.</p>
     </div>
-    <h2 style="font-size:18px;margin:26px 0 4px">What a site operations manager owns</h2>
-    <p class="lead">Seven areas, one page each. Click one to open it.</p>
-    <div class="grid roles" id="roles"></div>
+    <ol class="shift">
+      <li><div class="dot">1</div><h3>Get ready</h3><p>Robots clean, on current firmware and deploy-ready. Stations covered and staffing confirmed.</p></li>
+      <li><div class="dot">2</div><h3>Assign the floor</h3><p>Operators scheduled to stations and tasks. Safety checks done before robots move.</p></li>
+      <li><div class="dot">3</div><h3>Keep it running</h3><p>Watch throughput and data quality. Cover gaps when someone is out or a robot goes down.</p></li>
+      <li><div class="dot">4</div><h3>Fix and escalate</h3><p>Recover robots, reset scenes and troubleshoot. Log defects and send them to the right team.</p></li>
+      <li><div class="dot">5</div><h3>Report and hand off</h3><p>Share the numbers, blockers and open issues so the next shift starts clean.</p></li>
+    </ol>
   </section>
 
-  <!-- People -->
-  <section class="panel" id="p-people" role="tabpanel">
-    <p class="lead">Hiring, schedules across all shifts, and managing the shift supervisors and leads who manage the operators. Performance problems that supervisors escalate land here.</p>
-    <div class="grid kpis" id="pplKpis"></div>
-    <div class="card scroll">
-      <h3>Shifts today</h3>
-      <p class="sub">Coverage below 90% means stations sit idle unless work is reassigned.</p>
-      <table id="stTable"></table>
+  <section aria-labelledby="caps-title">
+    <div class="section-head">
+      <p class="eyebrow">Capabilities</p>
+      <h2 id="caps-title">What I own on the floor</h2>
+      <p>Eight areas a site operations manager owns, each backed by what I actually did on the job.</p>
     </div>
-    <div class="grid half" style="margin-top:14px">
-      <div class="card scroll">
-        <h3>Supervisors and leads</h3>
-        <p class="sub">Your direct reports. Each one runs a shift pod.</p>
-        <table id="supTable"></table>
-      </div>
-      <div class="card scroll">
-        <h3>Escalations from supervisors</h3>
-        <p class="sub">Problems that need more than coaching on the floor.</p>
-        <table id="escTable"></table>
-      </div>
-    </div>
-    <div class="grid half" style="margin-top:14px">
-      <div class="card">
-        <h3>Hiring funnel, last 30 days</h3>
-        <p class="sub">Candidates at each stage and the share who moved on.</p>
-        <div id="funnel"></div>
-      </div>
-      <div class="card scroll">
-        <h3>Current ramp cohort</h3>
-        <p class="sub">New operators working toward certification (90% QA for 5 straight shifts).</p>
-        <table id="rampTable"></table>
-      </div>
-    </div>
-  </section>
+    <div class="caps">
 
-  <!-- Output -->
-  <section class="panel" id="p-output" role="tabpanel">
-    <p class="lead">Site-wide targets for accepted episodes, robot uptime and QA pass rate, reported to leadership every week with an explanation of any miss.</p>
-    <div class="grid kpis" id="outKpis"></div>
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        <div><h3>Weekly report to leadership</h3><p class="sub" style="margin:0">Written from this week's numbers. Copy it into Slack or email.</p></div>
-        <button class="btn" id="copyReport">Copy report</button>
-      </div>
-      <div class="report" id="report" style="margin-top:12px"></div>
-    </div>
-    <div class="grid half" style="margin-top:14px">
-      <div class="card scroll">
-        <h3>Coaching queue</h3>
-        <p class="sub">Operators below the 90% QA bar get side-by-side coaching within 24 hours.</p>
-        <table id="qaTable"></table>
-      </div>
-      <div class="card scroll">
-        <h3>Output by shift, this week</h3>
-        <p class="sub">Accepted episodes against each shift's share of the target.</p>
-        <table id="shiftOutTable"></table>
-      </div>
-    </div>
-  </section>
-
-  <!-- Robots -->
-  <section class="panel" id="p-robots" role="tabpanel">
-    <p class="lead">Enough working robots, sensors and rigs for every shift. Repairs with the technicians, spare parts on hand, and upgrades planned around downtime.</p>
-    <div class="grid kpis" id="rbKpis"></div>
-    <div class="grid rigs" id="rigGrid"></div>
-    <div class="card scroll" style="margin-top:14px">
-      <h3>Downtime log</h3>
-      <p class="sub">What broke and why, so repeat failures stand out.</p>
-      <table id="dtTable"></table>
-    </div>
-    <div class="grid half" style="margin-top:14px">
-      <div class="card scroll">
-        <h3>Spare parts</h3>
-        <p class="sub">Reorder before stock drops below what one week of failures uses.</p>
-        <table id="spareTable"></table>
-      </div>
-      <div class="card scroll">
-        <h3>Planned upgrades</h3>
-        <p class="sub">Scheduled into the slowest shift so output holds.</p>
-        <table id="upgTable"></table>
-      </div>
-    </div>
-  </section>
-
-  <!-- Process -->
-  <section class="panel" id="p-process" role="tabpanel">
-    <p class="lead">SOPs, training programs and quality checks that stay the same on every shift, plus the playbook for opening the next site.</p>
-    <div class="grid kpis" id="prKpis"></div>
-    <div class="grid half">
-      <div class="card scroll">
-        <h3>SOPs</h3>
-        <p class="sub">Share of current operators trained on the latest version.</p>
-        <table id="sopTable"></table>
-      </div>
-      <div class="card scroll">
-        <h3>Cross-shift QA audit</h3>
-        <p class="sub">The same tasks spot-checked on every shift. A gap between shifts means the SOP is being read differently.</p>
-        <table id="auditTable"></table>
-      </div>
-    </div>
-    <div class="grid half" style="margin-top:14px">
-      <div class="card scroll">
-        <h3>Training programs</h3>
-        <p class="sub">Who is in each program right now.</p>
-        <table id="progTable"></table>
-      </div>
-      <div class="card">
-        <h3>New site playbook: Site 2 (Oakland)</h3>
-        <p class="sub" id="pbSub"></p>
-        <ul class="checklist" id="playbook"></ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Safety -->
-  <section class="panel" id="p-safety" role="tabpanel">
-    <p class="lead">Safety rules for working near robots, incident reports, and data handling.</p>
-    <div class="grid kpis" id="sfKpis"></div>
-    <div class="card scroll">
-      <h3>Incident log</h3>
-      <p class="sub">Near misses count: they show where the next injury comes from.</p>
-      <table id="incTable"></table>
-    </div>
-    <div class="card scroll" style="margin-top:14px">
-      <h3>Compliance checks</h3>
-      <p class="sub">Recurring checks for robot safety and data handling.</p>
-      <table id="compTable"></table>
-    </div>
-  </section>
-
-  <!-- Cross-team -->
-  <section class="panel" id="p-teams" role="tabpanel">
-    <p class="lead">The main onsite contact for engineering, research and data teams: passing along what's breaking on the floor and rolling out new hardware and workflows.</p>
-    <div class="grid kpis" id="tmKpis"></div>
-    <div class="card scroll">
-      <h3>Issues sent to other teams</h3>
-      <p class="sub">Each one has an owner on their side and a floor impact on ours.</p>
-      <table id="issueTable"></table>
-    </div>
-    <div class="card scroll" style="margin-top:14px">
-      <h3>Rollouts to the floor</h3>
-      <p class="sub">New hardware and workflows move from pilot to training to live on every shift.</p>
-      <table id="rollTable"></table>
-    </div>
-  </section>
-
-  <!-- Facilities -->
-  <section class="panel" id="p-facilities" role="tabpanel">
-    <p class="lead">The space, vendors, supplies and the site budget.</p>
-    <div class="grid kpis" id="fcKpis"></div>
-    <div class="card scroll">
-      <h3>November budget</h3>
-      <p class="sub">Month to date (30 of 30 days) against plan.</p>
-      <table id="budgetTable"></table>
-    </div>
-    <div class="grid half" style="margin-top:14px">
-      <div class="card scroll">
-        <h3>Vendors</h3>
-        <p class="sub">Contracts and renewals coming up.</p>
-        <table id="vendorTable"></table>
-      </div>
-      <div class="card scroll">
-        <h3>Supply orders</h3>
-        <p class="sub">Task props, cleaning and floor supplies.</p>
-        <table id="supplyTable"></table>
-      </div>
-    </div>
-  </section>
-
-  <!-- Planner -->
-  <section class="panel" id="p-planner" role="tabpanel">
-    <p class="lead">How many operators each shift needs to hit next week's target, and how far the current roster is from that.</p>
-    <div class="grid two">
-      <div class="card planner">
-        <h3>Inputs</h3>
-        <p class="sub">Defaults come from the last 7 days at this site.</p>
-        <div class="grid half">
-          <label>Weekly target (accepted episodes)<input type="number" id="inTarget" min="0" step="100"></label>
-          <label>Episodes per operator-hour<input type="number" id="inEph" min="0.1" step="0.1"></label>
-          <label>QA pass rate (%)<input type="number" id="inQa" min="1" max="100" step="1"></label>
-          <label>Attendance (%)<input type="number" id="inAtt" min="1" max="100" step="1"></label>
-          <label>Productive hours per shift<input type="number" id="inHrs" min="1" max="12" step="0.5"></label>
-          <label>Days per week running<input type="number" id="inDays" min="1" max="7" step="1"></label>
+      <article class="cap">
+        <div class="cap-head">
+          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2c2.9.2 5 2.6 5 5.8"/></svg></div>
+          <h3><span class="num">01</span>People</h3>
         </div>
+        <p class="lede">The right people at the right stations, trained to the standard and coached when they drift.</p>
+        <ul>
+          <li>Schedule operators and keep every shift covered through call-outs and staffing gaps.</li>
+          <li>Trained and onboarded 70+ new operators on robot operation, data collection and quality standards.</li>
+          <li>Coach on work standards, address issues directly, and relay operator concerns to management.</li>
+        </ul>
+        <div class="floor"><b>On the floor</b>I was promoted from operator to supervisor in seven months, so I can demonstrate any task, not just describe it.</div>
+      </article>
+
+      <article class="cap">
+        <div class="cap-head">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path d="m14.5 7.5 2 2 4-4"/></svg></div>
+          <h3><span class="num">02</span>Output</h3>
+        </div>
+        <p class="lede">Hitting the numbers with data that is actually usable for training.</p>
+        <ul>
+          <li>Track throughput and data-quality KPIs every shift.</li>
+          <li>Validate robot training and evaluation data before it enters the pipeline, and review model outputs for errors, edge cases and coverage gaps.</li>
+          <li>Report status, misses and the reasons behind them to engineering and management.</li>
+        </ul>
+        <div class="floor"><b>On the floor</b>A bad episode caught on the floor costs minutes. Caught in training, it costs the model.</div>
+      </article>
+
+      <article class="cap">
+        <div class="cap-head">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+          <h3><span class="num">03</span>Robots and equipment</h3>
+        </div>
+        <p class="lede">Finding why a robot stopped and getting it back to work fast.</p>
+        <ul>
+          <li>Diagnose and fix hardware issues: sensors, actuators, connectors and mechanical assemblies.</li>
+          <li>Robot recovery and scene resets so sessions keep running safely.</li>
+          <li>Foxglove telemetry and SSH diagnostics to find the cause, and clear defect logs for the hardware team.</li>
+        </ul>
+        <div class="floor"><b>On the floor</b>I used Foxglove daily to review robot data and telemetry, and SSH to command robots remotely for testing.</div>
+      </article>
+
+      <article class="cap">
+        <div class="cap-head">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+          <h3><span class="num">04</span>Process</h3>
+        </div>
+        <p class="lede">The same task done the same way on every shift, written down so it scales.</p>
+        <ul>
+          <li>Authored the SOPs, troubleshooting guides and safety training the floor runs on.</li>
+          <li>Standardized workflows for robotics data collection and model learning tasks.</li>
+          <li>Turn fixes that work on one shift into the written standard, and built shift handoff reports into my fleet ops dashboard.</li>
+        </ul>
+        <div class="floor"><b>On the floor</b>When a new operator has a question, the answer should already be in a guide.</div>
+      </article>
+
+      <article class="cap">
+        <div class="cap-head">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3><span class="num">05</span>Safety and compliance</h3>
+        </div>
+        <p class="lede">People work next to moving robots. Safety comes before output.</p>
+        <ul>
+          <li>Enforce safe robot-operation and lab protocols on the floor.</li>
+          <li>Run routine safety checks before and during the shift.</li>
+          <li>Log, investigate and escalate incidents to keep the team compliant during data collection.</li>
+        </ul>
+        <div class="floor"><b>On the floor</b>Near misses get logged too: they show where the next incident would come from.</div>
+      </article>
+
+      <article class="cap">
+        <div class="cap-head">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3"/></svg></div>
+          <h3><span class="num">06</span>Working with other teams</h3>
+        </div>
+        <p class="lede">The link between the floor and the engineers who depend on it.</p>
+        <ul>
+          <li>Primary floor point of contact for ML engineers and the robotics, AI and hardware teams.</li>
+          <li>Escalate data, robot and hardware defects with the detail engineers need to act.</li>
+          <li>Communicate status, technical blockers and process bottlenecks, and bring new workflows to the floor.</li>
+        </ul>
+        <div class="floor"><b>On the floor</b>A good escalation says what broke, how often, what it costs the floor, and what I already tried.</div>
+      </article>
+
+      <article class="cap">
+        <div class="cap-head">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg></div>
+          <h3><span class="num">07</span>Facilities and budget</h3>
+        </div>
+        <p class="lede">The space, vendors and supplies behind a working site, with an eye on cost.</p>
+        <ul>
+          <li>Owned office and facilities coordination for a 100+ person site.</li>
+          <li>Vendor management, supply ordering and workspace setup.</li>
+          <li>Cost-aware: my fleet ops dashboard tracks cost per usable episode, so spending ties back to output.</li>
+        </ul>
+        <div class="floor"><b>On the floor</b>Operators shouldn't have to think about where supplies come from. That's my job.</div>
+      </article>
+
+      <article class="cap">
+        <div class="cap-head">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="13" height="10" rx="1.5"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg></div>
+          <h3><span class="num">08</span>Logistics and fleet readiness</h3>
+        </div>
+        <p class="lede">Every robot ready to work when the shift starts, at every site.</p>
+        <ul>
+          <li>Maintained a fleet of 150 humanoid robots: firmware kept current and deployed across sites.</li>
+          <li>Every robot clean and deploy-ready, and stations ready before operators arrive.</li>
+          <li>Robot and equipment logistics so the floor never waits on hardware or space.</li>
+        </ul>
+        <div class="floor"><b>On the floor</b>Readiness is checked before the shift, not discovered during it.</div>
+      </article>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="tools-title">
+    <div class="section-head">
+      <p class="eyebrow">Tools</p>
+      <h2 id="tools-title">What I use to run it</h2>
+    </div>
+    <div class="tools">
+      <div class="tool">
+        <h3>Robots and telemetry</h3>
+        <ul class="chips"><li>Foxglove</li><li>SSH</li><li>Linux CLI</li><li>Teleoperation (VR, haptic)</li><li>Firmware deploys</li></ul>
       </div>
-      <div class="card">
-        <h3>Result</h3>
-        <p class="sub">Spread evenly across the three shifts.</p>
-        <div id="planOut"></div>
+      <div class="tool">
+        <h3>Data and reporting</h3>
+        <ul class="chips"><li>Excel (VLOOKUP, pivots)</li><li>SQL</li><li>Python</li><li>KPI tracking</li><li>Defect logs</li></ul>
+      </div>
+      <div class="tool">
+        <h3>Ops tools I built</h3>
+        <ul class="chips"><li><a href="./#fleet-ops">Fleet ops dashboard</a></li><li>Shift handoff reports</li><li>Predictive maintenance</li><li>Capacity planning</li></ul>
       </div>
     </div>
   </section>
+
+  <div class="cta">
+    <div>
+      <h2>Need someone to run the floor?</h2>
+      <p>I'm looking for robotics operations roles: shift lead, data collection supervisor or site operations.</p>
+    </div>
+    <div class="links">
+      <a class="btn" href="mailto:timdayaherrera@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://linkedin.com/in/timothy-herrera" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="assets/Timothy_Herrera_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </div>
+  </div>
 
   <footer>
-    Built by <a href="./">Timothy Herrera</a> from running robot data collection shifts at an AI robotics company. All names and numbers on this page are made up.
+    <span>© 2026 Timothy Herrera</span>
+    <a href="./">Back to the portfolio</a>
   </footer>
 </div>
-
-<script>
-(() => {
-  // ---------- seeded sample data ----------
-  let seed = 20261130;
-  const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const between = (a, b) => a + (b - a) * rnd();
-
-  const TODAY = new Date(2026, 10, 30);
-  const DAILY_TARGET = 1000;
-  const WEEKLY_TARGET = 7000;
-  const QA_BAR = 0.90;
-  const HOURS = 7.5;
-  const SHIFTS = [
-    { id: 'day', name: 'Day', hours: '6:00a–2:30p', color: 'var(--day)', sup: 'Maya R.', lead: 'Chris D.' },
-    { id: 'swing', name: 'Swing', hours: '2:30p–11:00p', color: 'var(--swing)', sup: 'Jordan P.', lead: 'Pat L.' },
-    { id: 'night', name: 'Night', hours: '11:00p–7:30a', color: 'var(--night)', sup: 'Sam O.', lead: 'Rae V.' },
-  ];
-  const shiftById = Object.fromEntries(SHIFTS.map(s => [s.id, s]));
-
-  const FIRST = ['Ava','Ben','Carla','Dev','Elena','Femi','Gus','Hana','Ivan','Jade','Kofi','Lena','Marco','Nia','Omar','Priya','Quinn','Rosa','Theo','Tara','Uma','Vic','Wes','Ximena','Yuki','Zane','Ali','Bea','Cruz','Dina'];
-  const operators = FIRST.map((name, i) => {
-    const shift = SHIFTS[i % 3].id;
-    let qa = between(0.902, 0.985);
-    if (i === 4 || i === 13 || i === 23) qa = between(0.81, 0.885);
-    const cert = i % 11 === 7 ? 'Ramp' : (qa < 0.87 ? 'Re-cert due' : 'Certified');
-    return {
-      name: name + ' ' + String.fromCharCode(65 + Math.floor(rnd() * 26)) + '.',
-      shift, qa, eph: between(4.2, 6.2), present: rnd() > 0.08,
-      scorecardHrsAgo: Math.floor(between(1, 22)), coached: false, cert,
-    };
-  });
-
-  const rigs = Array.from({ length: 12 }, (_, i) => {
-    const status = i === 3 || i === 9 ? 'down' : i === 6 ? 'maint' : 'running';
-    return {
-      id: 'R-' + String(i + 1).padStart(2, '0'), status,
-      uptime: status === 'running' ? between(0.93, 0.995) : between(0.78, 0.9),
-      reason: { 3: 'Wrist camera dropout', 6: 'Firmware update', 9: 'Gripper actuator fault' }[i] || '',
-      since: { 3: '2h 20m', 6: '45m', 9: '1h 35m' }[i] || '',
-    };
-  });
-  const downtimeLog = [
-    { date: 'Nov 30', rig: 'R-04', issue: 'Wrist camera dropout', mins: 140, fix: 'Reseated cable; harness on order', open: true },
-    { date: 'Nov 30', rig: 'R-10', issue: 'Gripper actuator fault', mins: 95, fix: 'Waiting on spare actuator', open: true },
-    { date: 'Nov 29', rig: 'R-04', issue: 'Wrist camera dropout', mins: 60, fix: 'Reseated camera cable', open: false },
-    { date: 'Nov 28', rig: 'R-02', issue: 'Teleop controller drift', mins: 35, fix: 'Recalibrated controller', open: false },
-    { date: 'Nov 27', rig: 'R-07', issue: 'Firmware update', mins: 45, fix: 'Planned; pushed v4.12', open: false },
-    { date: 'Nov 26', rig: 'R-11', issue: 'Base wheel encoder', mins: 120, fix: 'Swapped encoder', open: false },
-  ];
-  const spares = [
-    { part: 'Gripper actuator', onHand: 0, min: 2, lead: '5 days', ordered: true },
-    { part: 'Wrist camera harness', onHand: 1, min: 3, lead: '3 days', ordered: false },
-    { part: 'Gripper finger pads', onHand: 24, min: 12, lead: '2 days', ordered: false },
-    { part: 'Teleop controller', onHand: 3, min: 2, lead: '7 days', ordered: false },
-    { part: 'Wheel encoder', onHand: 2, min: 2, lead: '4 days', ordered: false },
-  ];
-  const upgrades = [
-    { what: 'Firmware v4.13 (camera stability fix)', rigs: '12 rigs', when: 'Tue Dec 1, Night', done: 1, total: 12 },
-    { what: 'Gripper v2 finger pads', rigs: '12 rigs', when: 'Dec 2–4, Night', done: 4, total: 12 },
-    { what: 'Head camera recalibration', rigs: '12 rigs', when: 'Monthly, Dec 7', done: 0, total: 12 },
-  ];
-
-  const incidents = [
-    { date: 'Nov 29', shift: 'night', type: 'Near miss', what: 'Operator inside arm reach during scene reset', status: 'Open', action: 'Re-brief reset SOP at night huddle' },
-    { date: 'Nov 26', shift: 'swing', type: 'Robot e-stop', what: 'Unexpected arm motion after recovery', status: 'Closed', action: 'Logged with hardware; firmware fix in v4.13' },
-    { date: 'Nov 21', shift: 'day', type: 'Data handling', what: 'Episode recorded with a face in frame', status: 'Closed', action: 'Episode deleted; camera masks re-checked' },
-    { date: 'Nov 12', shift: 'day', type: 'Minor injury', what: 'Pinched finger loading a dish rack', status: 'Closed', action: 'Added glove step to dishwasher task SOP' },
-  ];
-  const compliance = [
-    { check: 'E-stop test on every rig', freq: 'Each shift start', last: 'Today, Day', result: '11/11 running rigs pass', ok: true },
-    { check: 'Privacy masking on head and wrist cameras', freq: 'Daily', last: 'Today', result: 'Pass', ok: true },
-    { check: 'Episode data audit (no faces, no PII)', freq: 'Weekly, 50 random episodes', last: 'Nov 27', result: '50/50 clean', ok: true },
-    { check: 'Robot keep-out zone markings', freq: 'Weekly walk', last: 'Nov 25', result: 'Zone at R-09 faded; tape ordered', ok: false },
-    { check: 'Incident reports filed within 24h', freq: 'Ongoing', last: 'Nov 29', result: '4/4 on time', ok: true },
-  ];
-
-  const sops = [
-    { name: 'Scene reset & robot recovery', ver: 'v3.2', updated: 'Nov 27', trained: 0.71 },
-    { name: 'Teleop task: dishwasher loading', ver: 'v2.0', updated: 'Nov 14', trained: 0.93 },
-    { name: 'Data handling & privacy', ver: 'v1.4', updated: 'Oct 30', trained: 1.0 },
-    { name: 'Rig shift handoff checklist', ver: 'v1.1', updated: 'Nov 20', trained: 0.87 },
-    { name: 'E-stop & lab safety', ver: 'v2.3', updated: 'Sep 18', trained: 1.0 },
-  ];
-  const audits = [
-    { task: 'Dishwasher loading', day: 0.95, swing: 0.93, night: 0.86 },
-    { task: 'Towel folding', day: 0.92, swing: 0.94, night: 0.91 },
-    { task: 'Block sorting', day: 0.97, swing: 0.96, night: 0.95 },
-  ];
-  const programs = [
-    { name: 'New operator onboarding', length: '5 days + ramp', people: 6, owner: 'Shift leads' },
-    { name: 'Re-certification', length: '2 shifts', people: 2, owner: 'Supervisors' },
-    { name: 'Lead in training', length: '6 weeks', people: 2, owner: 'Site manager' },
-    { name: 'New task rollout: dish rack v2', length: '1 shift', people: 30, owner: 'Research + leads' },
-  ];
-  const playbook = [
-    { item: 'Floor plan and rig layout signed off', owner: 'Facilities', done: true },
-    { item: 'Network, power and camera masking tested', owner: 'IT + Hardware', done: true },
-    { item: 'SOP pack copied from Site 1 (latest versions)', owner: 'Site manager', done: true },
-    { item: 'Hire 2 supervisors (promote from Site 1 leads)', owner: 'Site manager', done: false },
-    { item: 'First cohort: 12 operators hired', owner: 'Recruiting', done: false },
-    { item: 'Onboarding trainers rotated in from Site 1', owner: 'Shift leads', done: false },
-    { item: 'Safety walkthrough and keep-out zones marked', owner: 'Safety', done: false },
-    { item: 'Day-one KPI dashboard and handoff report live', owner: 'Site manager', done: false },
-  ];
-
-  const supervisors = [
-    { name: 'Maya R.', role: 'Supervisor', shift: 'day', reports: 10, oneOnOne: 'Nov 25', note: 'Ready for Site 2 lead role' },
-    { name: 'Jordan P.', role: 'Supervisor', shift: 'swing', reports: 10, oneOnOne: 'Nov 24', note: '' },
-    { name: 'Sam O.', role: 'Supervisor', shift: 'night', reports: 10, oneOnOne: 'Nov 17', note: '1:1 overdue' },
-    { name: 'Chris D.', role: 'Lead', shift: 'day', reports: 0, oneOnOne: 'Nov 26', note: 'Runs onboarding reps' },
-    { name: 'Pat L.', role: 'Lead', shift: 'swing', reports: 0, oneOnOne: 'Nov 26', note: '' },
-    { name: 'Rae V.', role: 'Lead', shift: 'night', reports: 0, oneOnOne: 'Nov 19', note: 'In lead training' },
-  ];
-  const escalations = [
-    { from: 'Sam O.', shift: 'night', about: 'Ximena N.', issue: 'Second QA miss in a row after coaching', days: 1, action: 'Re-certification shift with Rae V.', resolved: false },
-    { from: 'Jordan P.', shift: 'swing', about: 'Swing attendance', issue: 'Three late arrivals this week, same two people', days: 3, action: 'Formal attendance conversation', resolved: false },
-    { from: 'Maya R.', shift: 'day', about: 'Station rotation', issue: 'Operators asking to rotate off dishwasher task', days: 5, action: 'Rotate every 2 hours starting Dec 1', resolved: true },
-  ];
-  const funnel = [['Applied', 124], ['Phone screen', 52], ['Working interview', 21], ['Offer', 9], ['Started ramp', 6]];
-  const ramp = [
-    { name: 'Rin K.', shift: 'day', day: 9, streak: 4, qa: 0.92 },
-    { name: 'Leo M.', shift: 'swing', day: 9, streak: 2, qa: 0.89 },
-    { name: 'Ada S.', shift: 'night', day: 6, streak: 1, qa: 0.86 },
-    { name: 'Noor H.', shift: 'swing', day: 4, streak: 0, qa: 0.83 },
-    { name: 'Tom W.', shift: 'day', day: 2, streak: 0, qa: 0.78 },
-    { name: 'Ivy C.', shift: 'night', day: 2, streak: 0, qa: 0.81 },
-  ];
-
-  const issues = [
-    { id: 'HW-212', team: 'Hardware engineering', issue: 'R-04 wrist camera drops out mid-episode (3rd time)', raised: 'Nov 29', owner: 'Dana K.', impact: '~60 episodes/day lost', status: 'In progress' },
-    { id: 'HW-209', team: 'Hardware engineering', issue: 'Unexpected arm motion after recovery', raised: 'Nov 26', owner: 'Dana K.', impact: 'Safety', status: 'Fix in v4.13' },
-    { id: 'RS-88', team: 'Research', issue: 'Dish rack task: success criteria unclear for half-loaded racks', raised: 'Nov 27', owner: 'Lee M.', impact: '8% of episodes rejected', status: 'Waiting on them' },
-    { id: 'DT-41', team: 'Data / ML', issue: 'QA scorecards arriving 18h late on Night shift', raised: 'Nov 24', owner: 'Ari S.', impact: 'Coaching window too short', status: 'In progress' },
-    { id: 'IT-15', team: 'IT', issue: 'Station 7 Wi-Fi drops during uploads', raised: 'Nov 20', owner: 'Help desk', impact: 'Re-uploads', status: 'Closed' },
-  ];
-  const rollouts = [
-    { what: 'Dish rack v2 task', team: 'Research', stage: 2, note: 'Training all shifts this week' },
-    { what: 'Gripper v2 finger pads', team: 'Hardware', stage: 1, note: 'Pilot on R-01 to R-04' },
-    { what: 'New episode labeling tool', team: 'Data / ML', stage: 3, note: 'Live on all shifts since Nov 23' },
-    { what: 'Firmware v4.13', team: 'Hardware', stage: 1, note: 'Pilot on R-07; full push Dec 1' },
-  ];
-  const STAGES = ['Planned', 'Pilot', 'Training', 'Live'];
-
-  const budget = [
-    { cat: 'Operator labor', plan: 186000, actual: 181400 },
-    { cat: 'Overtime', plan: 9000, actual: 14200 },
-    { cat: 'Robot parts & repairs', plan: 12000, actual: 15800 },
-    { cat: 'Task props & supplies', plan: 6500, actual: 5900 },
-    { cat: 'Facilities (rent share, utilities)', plan: 38000, actual: 38000 },
-    { cat: 'Vendors (cleaning, security, staffing)', plan: 14500, actual: 14100 },
-    { cat: 'Training', plan: 4000, actual: 2600 },
-  ];
-  const vendors = [
-    { name: 'Staffing agency', what: 'Operator recruiting pipeline', renews: 'Jan 15', status: 'Review fill rate' },
-    { name: 'Parts distributor', what: 'Actuators, cameras, harnesses', renews: 'Mar 1', status: 'Late on actuators' },
-    { name: 'Cleaning service', what: 'Nightly floor and kitchen clean', renews: 'Feb 1', status: 'On track' },
-    { name: 'Security', what: 'Badge access and overnight guard', renews: 'Jun 30', status: 'On track' },
-  ];
-  const supplies = [
-    { item: 'Dish racks and plates (task props)', qty: 40, status: 'Delivered', eta: 'Nov 28' },
-    { item: 'Towels, assorted (task props)', qty: 120, status: 'Shipped', eta: 'Dec 2' },
-    { item: 'Floor marking tape (keep-out zones)', qty: 6, status: 'Ordered', eta: 'Dec 3' },
-    { item: 'Nitrile gloves', qty: 20, status: 'Ordered', eta: 'Dec 2' },
-  ];
-
-  // 14 days of accepted episodes by shift
-  const days = Array.from({ length: 14 }, (_, i) => {
-    const d = new Date(TODAY); d.setDate(d.getDate() - (13 - i));
-    const byShift = {};
-    SHIFTS.forEach((s, k) => {
-      const base = [345, 330, 300][k];
-      const dip = (i === 5 && s.id === 'night') ? 0.72 : (i === 12 && s.id === 'night') ? 0.8 : (i === 11 ? 0.9 : 1);
-      byShift[s.id] = Math.round(base * dip * between(0.92, 1.08));
-    });
-    return { date: d, byShift };
-  });
-
-  // ---------- helpers ----------
-  const state = { tab: 'overview', shift: 'all' };
-  const inShift = s => state.shift === 'all' || state.shift === s;
-  const pct = (x, d = 0) => (x * 100).toFixed(d) + '%';
-  const fmt = n => Math.round(n).toLocaleString('en-US');
-  const usd = n => '$' + fmt(n);
-  const $ = id => document.getElementById(id);
-  const shiftTag = id => `<span class="shift-tag" style="color:${shiftById[id].color}">● ${shiftById[id].name}</span>`;
-  const kpi = (label, val, note, cls = '') => `<div class="card kpi"><div class="label">${label}</div><div class="val ${cls}">${val}</div><div class="note">${note}</div></div>`;
-  const barCell = (x, color) => `<div class="barcell"><div class="bar"><span style="width:${Math.min(1, x) * 100}%;background:${color}"></span></div><span>${pct(x)}</span></div>`;
-  const dShort = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-  const week = days.slice(-7);
-  const weekTotal = s => week.reduce((a, d) => a + d.byShift[s], 0);
-
-  // ---------- header + controls ----------
-  $('siteMeta').innerHTML = 'SF Collection Site 1<br>Mon, Nov 30, 2026 · 3 shifts';
-  const TABS = [['overview','Overview'],['people','People'],['output','Output'],['robots','Robots & equipment'],['process','Process'],['safety','Safety'],['teams','Cross-team'],['facilities','Facilities & budget'],['planner','Headcount planner']];
-  const SHIFT_TABS = ['overview', 'people', 'output', 'safety'];
-  $('tabs').innerHTML = TABS.map(([id, label]) => `<button role="tab" data-tab="${id}" aria-selected="${id === state.tab}">${label}</button>`).join('');
-  $('shiftSeg').innerHTML = `<button data-shift="all" aria-pressed="true">All shifts</button>` +
-    SHIFTS.map(s => `<button data-shift="${s.id}" aria-pressed="false"><span class="dot" style="background:${s.color}"></span>${s.name}</button>`).join('');
-  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.tab = b.dataset.tab; render(); });
-  $('shiftSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.shift = b.dataset.shift; render(); });
-
-  function metrics() {
-    const ops = operators.filter(o => inShift(o.shift));
-    const present = ops.filter(o => o.present);
-    const last = days[days.length - 1];
-    const shiftsInView = SHIFTS.filter(s => inShift(s.id));
-    const accepted = shiftsInView.reduce((a, s) => a + last.byShift[s.id], 0);
-    const target = DAILY_TARGET * (state.shift === 'all' ? 1 : 1 / 3);
-    const qa = ops.reduce((a, o) => a + o.qa, 0) / (ops.length || 1);
-    const eph = present.reduce((a, o) => a + o.eph * o.qa, 0) / (present.length || 1);
-    const up = rigs.filter(r => r.status === 'running').length;
-    const coachDue = ops.filter(o => o.qa < QA_BAR && !o.coached);
-    const openInc = incidents.filter(i => i.status === 'Open' && inShift(i.shift));
-    return { ops, present, accepted, target, qa, eph, up, coachDue, openInc, shiftsInView };
-  }
-  const budgetTotals = () => budget.reduce((a, b) => ({ plan: a.plan + b.plan, actual: a.actual + b.actual }), { plan: 0, actual: 0 });
-
-  // ---------- overview ----------
-  function renderOverview() {
-    const m = metrics();
-    const vsT = m.accepted / m.target;
-    $('ovKpis').innerHTML =
-      kpi('Accepted episodes, last 24h', fmt(m.accepted), `${pct(vsT)} of ${fmt(m.target)} target`, vsT >= 1 ? 'good' : vsT >= 0.9 ? 'warn' : 'bad') +
-      kpi('Attendance today', `${m.present.length}/${m.ops.length}`, pct(m.present.length / m.ops.length) + ' of scheduled', m.present.length / m.ops.length >= 0.9 ? 'good' : 'warn') +
-      kpi('QA pass rate, 7 days', pct(m.qa, 1), `Bar is ${pct(QA_BAR)}`, m.qa >= QA_BAR ? 'good' : 'bad') +
-      kpi('Accepted per operator-hour', m.eph.toFixed(2), 'Operators present, last 7 days') +
-      kpi('Rigs running', `${m.up}/${rigs.length}`, pct(m.up / rigs.length) + ' of the site', m.up / rigs.length >= 0.9 ? 'good' : 'warn') +
-      kpi('Coaching due < 24h', m.coachDue.length, m.coachDue.length ? 'Below the QA bar' : 'Queue is clear', m.coachDue.length ? 'warn' : 'good');
-
-    const W = 640, H = 240, pad = { l: 44, r: 10, t: 12, b: 26 };
-    const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
-    const totals = days.map(d => m.shiftsInView.reduce((a, s) => a + d.byShift[s.id], 0));
-    const tgt = m.target;
-    const step = state.shift === 'all' ? 250 : 100;
-    const max = Math.ceil(Math.max(...totals, tgt) * 1.08 / step) * step;
-    const y = v => pad.t + ih - (v / max) * ih;
-    const bw = iw / days.length;
-    let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Accepted episodes per day, stacked by shift, against target">`;
-    for (let v = 0; v <= max; v += step) {
-      svg += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="#1e2a42"/>` +
-             `<text x="${pad.l - 6}" y="${y(v) + 4}" fill="#94a3b8" font-size="11" text-anchor="end">${fmt(v)}</text>`;
-    }
-    days.forEach((d, i) => {
-      let acc = 0;
-      const x = pad.l + i * bw + bw * 0.18, w = bw * 0.64;
-      m.shiftsInView.forEach(s => {
-        const v = d.byShift[s.id];
-        svg += `<rect x="${x}" y="${y(acc + v)}" width="${w}" height="${y(acc) - y(acc + v)}" fill="${s.color}" opacity=".85"><title>${dShort(d.date)} · ${s.name}: ${fmt(v)}</title></rect>`;
-        acc += v;
-      });
-      if (i % 2 === 1 || i === days.length - 1) svg += `<text x="${x + w / 2}" y="${H - 8}" fill="#94a3b8" font-size="11" text-anchor="middle">${d.date.getMonth() + 1}/${d.date.getDate()}</text>`;
-    });
-    svg += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(tgt)}" y2="${y(tgt)}" stroke="#e6ebf4" stroke-dasharray="5 4" stroke-width="1.5"/>` +
-           `<text x="${W - pad.r}" y="${y(tgt) - 6}" fill="#e6ebf4" font-size="11" text-anchor="end">Target ${fmt(tgt)}</text></svg>`;
-    $('ovChart').innerHTML = svg;
-    $('ovLegend').innerHTML = m.shiftsInView.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('') + '<span><i style="background:transparent;border-top:2px dashed #e6ebf4;height:0;width:14px"></i>Daily target</span>';
-
-    const alerts = [];
-    rigs.filter(r => r.status === 'down').forEach(r => alerts.push({ lvl: 'bad', t: `${r.id} down ${r.since}: ${r.reason}`, tab: 'robots' }));
-    m.openInc.forEach(i => alerts.push({ lvl: 'bad', t: `Open ${i.type.toLowerCase()} on ${shiftById[i.shift].name}: ${i.what}`, tab: 'safety' }));
-    spares.filter(s => s.onHand < s.min && !s.ordered).forEach(s => alerts.push({ lvl: 'bad', t: `Reorder ${s.part.toLowerCase()}: ${s.onHand} on hand, need ${s.min}`, tab: 'robots' }));
-    escalations.filter(e => !e.resolved && inShift(e.shift)).forEach(e => alerts.push({ lvl: 'warn', t: `Escalation from ${e.from}: ${e.issue}`, tab: 'people' }));
-    m.coachDue.slice().sort((a, b) => b.scorecardHrsAgo - a.scorecardHrsAgo).forEach(o => alerts.push({ lvl: 'warn', t: `Coach ${o.name} (${shiftById[o.shift].name}) · QA ${pct(o.qa, 1)} · ${24 - o.scorecardHrsAgo}h left`, tab: 'output' }));
-    issues.filter(i => i.status === 'Waiting on them').forEach(i => alerts.push({ lvl: 'warn', t: `${i.team} owes an answer on ${i.id}: ${i.issue}`, tab: 'teams' }));
-    const bt = budgetTotals();
-    budget.filter(b => b.actual > b.plan * 1.15).forEach(b => alerts.push({ lvl: 'warn', t: `${b.cat} ${pct(b.actual / b.plan - 1)} over budget`, tab: 'facilities' }));
-    $('ovAlerts').innerHTML = alerts.length
-      ? `<table>${alerts.slice(0, 8).map(a => `<tr><td><span class="pill ${a.lvl === 'bad' ? 'down' : 'maint'}">${a.lvl === 'bad' ? 'Now' : 'Today'}</span></td><td>${a.t}</td><td class="num"><button class="btn ghost" data-go="${a.tab}">Open</button></td></tr>`).join('')}</table>`
-      : '<p class="empty">Nothing needs you right now.</p>';
-
-    const allOps = operators;
-    const roles = [
-      { tab: 'people', name: 'People', d: 'Hiring, schedules across all shifts, and managing the shift supervisors and leads. Handles performance problems supervisors escalate.',
-        s: `${escalations.filter(e => !e.resolved).length} open escalations · ${ramp.length} in ramp`, cls: 'warn' },
-      { tab: 'output', name: 'Output', d: 'Site-wide targets for episodes per day, robot uptime and QA pass rate, reported to leadership with an explanation of any miss.',
-        s: `${pct(week.reduce((a, d) => a + SHIFTS.reduce((b, s) => b + d.byShift[s.id], 0), 0) / WEEKLY_TARGET)} of weekly target`, cls: '' },
-      { tab: 'robots', name: 'Robots and equipment', d: 'Enough working robots, sensors and rigs. Repairs with technicians, spare parts and upgrades, planned around downtime.',
-        s: `${rigs.filter(r => r.status === 'running').length}/${rigs.length} rigs running · ${spares.filter(s => s.onHand < s.min).length} parts low`, cls: rigs.some(r => r.status === 'down') ? 'bad' : 'good' },
-      { tab: 'process', name: 'Process', d: 'SOPs, training programs and quality checks that stay the same across shifts, plus the playbook for opening a new site.',
-        s: `Site 2 playbook ${pct(playbook.filter(p => p.done).length / playbook.length)} done`, cls: '' },
-      { tab: 'safety', name: 'Safety and compliance', d: 'Safety rules for working near robots, incident reports and data handling.',
-        s: `${incidents.filter(i => i.status === 'Open').length} open incident · ${compliance.filter(c => !c.ok).length} check failing`, cls: incidents.some(i => i.status === 'Open') ? 'bad' : 'good' },
-      { tab: 'teams', name: 'Working with other teams', d: 'Main onsite contact for engineering, research and data teams. Passes along what is breaking and rolls out new hardware and workflows.',
-        s: `${issues.filter(i => i.status !== 'Closed').length} open issues · ${rollouts.filter(r => r.stage < 3).length} rollouts in progress`, cls: '' },
-      { tab: 'facilities', name: 'Facilities and budget', d: 'The space, vendors, supplies and the site budget.',
-        s: `${pct(bt.actual / bt.plan)} of November budget spent`, cls: bt.actual > bt.plan ? 'warn' : 'good' },
-    ];
-    $('roles').innerHTML = roles.map((r, i) => `<button class="role" data-go="${r.tab}"><div class="rh"><span class="rn">${i + 1}. ${r.name}</span><span style="color:var(--cyan)">→</span></div><div class="rd">${r.d}</div><div class="rs ${r.cls}">${r.s}</div></button>`).join('');
-  }
-
-  // ---------- people ----------
-  function renderPeople() {
-    const rows = SHIFTS.filter(s => inShift(s.id)).map(s => {
-      const ops = operators.filter(o => o.shift === s.id);
-      const p = ops.filter(o => o.present);
-      const out = days[days.length - 1].byShift[s.id];
-      return { s, ops, p, cov: p.length / ops.length, out };
-    });
-    const sched = rows.reduce((a, r) => a + r.ops.length, 0), pres = rows.reduce((a, r) => a + r.p.length, 0);
-    const openEsc = escalations.filter(e => !e.resolved && inShift(e.shift)).length;
-    $('pplKpis').innerHTML =
-      kpi('Present today', `${pres}/${sched}`, pct(pres / sched) + ' coverage', pres / sched >= 0.9 ? 'good' : 'warn') +
-      kpi('Supervisors and leads', supervisors.filter(s => inShift(s.shift)).length, 'Direct reports') +
-      kpi('Open escalations', openEsc, 'From supervisors', openEsc ? 'warn' : 'good') +
-      kpi('In ramp', ramp.filter(r => inShift(r.shift)).length, 'New operators, not yet certified') +
-      kpi('Offer to start rate', pct(funnel[4][1] / funnel[3][1]), 'Last 30 days');
-    $('stTable').innerHTML = `<tr><th>Shift</th><th>Hours</th><th>Supervisor</th><th>Lead</th><th class="num">Present</th><th>Coverage</th><th class="num">Accepted, last shift</th><th>Absent</th></tr>` +
-      rows.map(r => `<tr><td>${shiftTag(r.s.id)}</td><td>${r.s.hours}</td><td>${r.s.sup}</td><td>${r.s.lead}</td><td class="num">${r.p.length}/${r.ops.length}</td>
-        <td>${barCell(r.cov, r.cov >= 0.9 ? 'var(--green)' : 'var(--amber)')}</td>
-        <td class="num">${fmt(r.out)}</td><td>${r.ops.filter(o => !o.present).map(o => o.name).join(', ') || '<span class="good">None</span>'}</td></tr>`).join('');
-    $('supTable').innerHTML = `<tr><th>Name</th><th>Role</th><th>Shift</th><th class="num">Reports</th><th>Last 1:1</th><th>Note</th></tr>` +
-      supervisors.filter(s => inShift(s.shift)).map(s => `<tr><td>${s.name}</td><td>${s.role}</td><td>${shiftTag(s.shift)}</td><td class="num">${s.reports || '—'}</td>
-        <td class="${s.note === '1:1 overdue' ? 'bad' : ''}">${s.oneOnOne}</td><td>${s.note}</td></tr>`).join('');
-    const esc = escalations.filter(e => inShift(e.shift));
-    $('escTable').innerHTML = esc.length
-      ? `<tr><th>From</th><th>Issue</th><th>Next step</th><th></th></tr>` +
-        esc.map(e => `<tr><td>${e.from}<br>${shiftTag(e.shift)}</td><td>${e.issue}<br><span style="color:var(--muted);font-size:12.5px">${e.about} · ${e.days}d open</span></td><td>${e.action}</td>
-          <td class="num">${e.resolved ? '<span class="pill ok">Resolved</span>' : `<button class="btn" data-resolve="${escalations.indexOf(e)}">Resolve</button>`}</td></tr>`).join('')
-      : '<tr><td class="empty">No escalations from this shift.</td></tr>';
-    const top = funnel[0][1];
-    $('funnel').innerHTML = funnel.map(([stage, n], i) => {
-      const row = `<div class="funnel-row"><span>${stage}</span><div class="track"><div class="fill" style="width:${(n / top) * 100}%"></div></div><span style="text-align:right">${n}</span></div>`;
-      return row + (i < funnel.length - 1 ? `<div class="drop">↓ ${pct(funnel[i + 1][1] / n)} move on</div>` : '');
-    }).join('') + `<p class="sub" style="margin-top:12px">The working interview is the real filter: it shows who can hold quality on the floor.</p>`;
-    const list = ramp.filter(r => inShift(r.shift));
-    $('rampTable').innerHTML = list.length
-      ? `<tr><th>New operator</th><th>Shift</th><th class="num">Ramp day</th><th class="num">QA</th><th>Toward 5-shift streak</th></tr>` +
-        list.map(r => `<tr><td>${r.name}</td><td>${shiftTag(r.shift)}</td><td class="num">${r.day}</td><td class="num ${r.qa >= QA_BAR ? 'good' : 'warn'}">${pct(r.qa)}</td>
-          <td><div class="barcell"><div class="bar"><span style="width:${r.streak / 5 * 100}%"></span></div><span>${r.streak}/5</span></div></td></tr>`).join('')
-      : '<tr><td class="empty">No one ramping on this shift.</td></tr>';
-  }
-
-  // ---------- output ----------
-  function reportText() {
-    const total = SHIFTS.reduce((a, s) => a + weekTotal(s.id), 0);
-    const avgUp = rigs.reduce((a, r) => a + r.uptime, 0) / rigs.length;
-    const qa = operators.reduce((a, o) => a + o.qa, 0) / operators.length;
-    const worst = SHIFTS.map(s => ({ s, ratio: weekTotal(s.id) / (WEEKLY_TARGET / 3) })).sort((a, b) => a.ratio - b.ratio)[0];
-    const lostCam = downtimeLog.filter(d => d.issue === 'Wrist camera dropout').reduce((a, d) => a + d.mins, 0);
-    const hit = total >= WEEKLY_TARGET;
-    return `Site 1 weekly report: Nov 24 – Nov 30
-
-Accepted episodes: ${fmt(total)} vs ${fmt(WEEKLY_TARGET)} target (${pct(total / WEEKLY_TARGET)}). ${hit ? 'Target hit.' : 'Missed by ' + fmt(WEEKLY_TARGET - total) + '.'}
-Rig uptime: ${pct(avgUp, 1)} (goal 95%). QA pass rate: ${pct(qa, 1)} (bar 90%).
-
-${hit ? 'What helped' : 'Why we missed'}:
-- ${worst.s.name} shift finished at ${pct(worst.ratio)} of its share. R-04 wrist camera dropped out twice (${lostCam} min down) and the night QA audit on dishwasher loading came in at 86%.
-- Research's dish rack success criteria (RS-88) are unclear for half-loaded racks, so 8% of those episodes were rejected.
-- Night scorecards arrive ~18h late (DT-41), which leaves supervisors too little time to coach inside 24h.
-
-Next week:
-- Firmware v4.13 on all rigs Tue night; camera harness and actuator spares on order.
-- Re-train Night on dish rack v2 and the scene reset SOP (71% trained).
-- Ask: Research to close RS-88 by Wed; Data/ML to move Night scorecards to start-of-shift.`;
-  }
-  function renderOutput() {
-    const ops = operators.filter(o => inShift(o.shift));
-    const shiftsInView = SHIFTS.filter(s => inShift(s.id));
-    const total = shiftsInView.reduce((a, s) => a + weekTotal(s.id), 0);
-    const target = WEEKLY_TARGET * shiftsInView.length / 3;
-    const avgUp = rigs.reduce((a, r) => a + r.uptime, 0) / rigs.length;
-    const qa = ops.reduce((a, o) => a + o.qa, 0) / ops.length;
-    const below = ops.filter(o => o.qa < QA_BAR);
-    $('outKpis').innerHTML =
-      kpi('Accepted episodes, this week', fmt(total), `${pct(total / target)} of ${fmt(target)} target`, total >= target ? 'good' : total >= target * 0.95 ? 'warn' : 'bad') +
-      kpi('Rig uptime, 7 days', pct(avgUp, 1), 'Goal 95%', avgUp >= 0.95 ? 'good' : 'warn') +
-      kpi('QA pass rate, 7 days', pct(qa, 1), `Bar is ${pct(QA_BAR)}`, qa >= QA_BAR ? 'good' : 'bad') +
-      kpi('Coached within 24h', `${below.filter(o => o.coached).length}/${below.length}`, 'Below the QA bar', below.every(o => o.coached) ? 'good' : 'warn');
-    $('report').textContent = reportText();
-    const queue = below.slice().sort((a, b) => b.scorecardHrsAgo - a.scorecardHrsAgo);
-    $('qaTable').innerHTML = queue.length
-      ? `<tr><th>Operator</th><th>Shift</th><th class="num">QA</th><th class="num">Time left</th><th></th></tr>` +
-        queue.map(o => `<tr><td>${o.name}${o.cert === 'Re-cert due' ? '<br><span class="pill down">Re-cert due</span>' : ''}</td><td>${shiftTag(o.shift)}</td><td class="num bad">${pct(o.qa, 1)}</td>
-          <td class="num ${24 - o.scorecardHrsAgo <= 6 && !o.coached ? 'bad' : ''}">${o.coached ? '—' : (24 - o.scorecardHrsAgo) + 'h'}</td>
-          <td class="num"><button class="btn ${o.coached ? 'ghost' : ''}" data-coach="${operators.indexOf(o)}">${o.coached ? 'Undo' : 'Mark coached'}</button></td></tr>`).join('')
-      : '<tr><td class="empty">Everyone in this view is above the bar.</td></tr>';
-    $('shiftOutTable').innerHTML = `<tr><th>Shift</th><th class="num">Accepted</th><th class="num">Target</th><th>Of target</th></tr>` +
-      shiftsInView.map(s => { const t = weekTotal(s.id), g = WEEKLY_TARGET / 3; return `<tr><td>${shiftTag(s.id)}</td><td class="num">${fmt(t)}</td><td class="num">${fmt(g)}</td><td>${barCell(t / g, t >= g ? 'var(--green)' : 'var(--amber)')}</td></tr>`; }).join('');
-  }
-
-  // ---------- robots ----------
-  function renderRobots() {
-    const up = rigs.filter(r => r.status === 'running').length;
-    const avgUp = rigs.reduce((a, r) => a + r.uptime, 0) / rigs.length;
-    const repeat = Object.entries(downtimeLog.reduce((a, d) => (a[d.rig] = (a[d.rig] || 0) + 1, a), {})).filter(([, n]) => n > 1);
-    const low = spares.filter(s => s.onHand < s.min);
-    $('rbKpis').innerHTML =
-      kpi('Rigs running', `${up}/${rigs.length}`, pct(up / rigs.length), up / rigs.length >= 0.9 ? 'good' : 'warn') +
-      kpi('Uptime, 7 days', pct(avgUp, 1), 'Average across rigs', avgUp >= 0.95 ? 'good' : 'warn') +
-      kpi('Repeat failures', repeat.length, repeat.length ? repeat.map(([r]) => r).join(', ') + ' failed twice this week' : 'None this week', repeat.length ? 'warn' : 'good') +
-      kpi('Spare parts low', low.length, low.length ? low.map(s => s.part).join(', ') : 'All above minimum', low.length ? 'bad' : 'good');
-    $('rigGrid').innerHTML = rigs.map((r, i) => `<div class="rig ${r.status === 'running' ? '' : r.status}">
-        <div class="id">${r.id}<span class="pill ${r.status === 'running' ? 'ok' : r.status}">${r.status === 'running' ? 'Running' : r.status === 'down' ? 'Down' : 'Maintenance'}</span></div>
-        <div class="meta">${r.status === 'running' ? `Uptime ${pct(r.uptime, 1)}` : `${r.reason}<br>for ${r.since}`}</div>
-        ${r.status === 'running' ? '' : `<button class="btn ghost" data-fix="${i}">Mark fixed</button>`}
-      </div>`).join('');
-    $('dtTable').innerHTML = `<tr><th>Date</th><th>Rig</th><th>Issue</th><th class="num">Minutes</th><th>Fix</th><th>Status</th></tr>` +
-      downtimeLog.map(d => `<tr><td>${d.date}</td><td>${d.rig}</td><td>${d.issue}</td><td class="num">${d.mins}</td><td>${d.fix}</td><td><span class="pill ${d.open ? 'down' : 'ok'}">${d.open ? 'Open' : 'Closed'}</span></td></tr>`).join('');
-    $('spareTable').innerHTML = `<tr><th>Part</th><th class="num">On hand</th><th class="num">Minimum</th><th>Lead time</th><th></th></tr>` +
-      spares.map((s, i) => `<tr><td>${s.part}</td><td class="num ${s.onHand < s.min ? 'bad' : ''}">${s.onHand}</td><td class="num">${s.min}</td><td>${s.lead}</td>
-        <td class="num">${s.onHand >= s.min ? '<span class="pill ok">OK</span>' : s.ordered ? '<span class="pill info">Ordered</span>' : `<button class="btn" data-order="${i}">Reorder</button>`}</td></tr>`).join('');
-    $('upgTable').innerHTML = `<tr><th>Upgrade</th><th>When</th><th>Progress</th></tr>` +
-      upgrades.map(u => `<tr><td>${u.what}</td><td>${u.when}</td><td><div class="barcell"><div class="bar"><span style="width:${u.done / u.total * 100}%"></span></div><span>${u.done}/${u.total}</span></div></td></tr>`).join('');
-  }
-
-  // ---------- process ----------
-  function renderProcess() {
-    const avgTrained = sops.reduce((a, s) => a + s.trained, 0) / sops.length;
-    const gaps = audits.map(a => Math.max(a.day, a.swing, a.night) - Math.min(a.day, a.swing, a.night));
-    const pbDone = playbook.filter(p => p.done).length;
-    $('prKpis').innerHTML =
-      kpi('SOPs trained', pct(avgTrained), 'Average on latest versions', avgTrained >= 0.9 ? 'good' : 'warn') +
-      kpi('Biggest shift gap', (Math.max(...gaps) * 100).toFixed(0) + ' pts', 'Dishwasher loading, Night vs Day', Math.max(...gaps) > 0.05 ? 'warn' : 'good') +
-      kpi('In training now', programs.reduce((a, p) => a + (p.people < 30 ? p.people : 0), 0), 'Onboarding, re-cert and leads') +
-      kpi('Site 2 playbook', `${pbDone}/${playbook.length}`, pct(pbDone / playbook.length) + ' complete');
-    $('sopTable').innerHTML = `<tr><th>SOP</th><th>Version</th><th>Updated</th><th>Trained</th></tr>` +
-      sops.map(s => `<tr><td>${s.name}</td><td>${s.ver}</td><td>${s.updated}</td><td>${barCell(s.trained, s.trained >= 0.9 ? 'var(--green)' : 'var(--amber)')}</td></tr>`).join('');
-    const cell = v => `<td class="num ${v < QA_BAR ? 'bad' : ''}">${pct(v)}</td>`;
-    $('auditTable').innerHTML = `<tr><th>Task</th><th class="num">Day</th><th class="num">Swing</th><th class="num">Night</th><th class="num">Gap</th></tr>` +
-      audits.map((a, i) => `<tr><td>${a.task}</td>${cell(a.day)}${cell(a.swing)}${cell(a.night)}<td class="num ${gaps[i] > 0.05 ? 'warn' : ''}">${(gaps[i] * 100).toFixed(0)} pts</td></tr>`).join('');
-    $('progTable').innerHTML = `<tr><th>Program</th><th>Length</th><th class="num">People</th><th>Run by</th></tr>` +
-      programs.map(p => `<tr><td>${p.name}</td><td>${p.length}</td><td class="num">${p.people}</td><td>${p.owner}</td></tr>`).join('');
-    $('pbSub').textContent = `Built from what worked at Site 1. ${pbDone} of ${playbook.length} steps done.`;
-    $('playbook').innerHTML = playbook.map((p, i) => `<li><input type="checkbox" data-pb="${i}" ${p.done ? 'checked' : ''} aria-label="${p.item}"><span class="${p.done ? 'done' : ''}">${p.item}</span><span class="owner">${p.owner}</span></li>`).join('');
-  }
-
-  // ---------- safety ----------
-  function renderSafety() {
-    const list = incidents.filter(i => inShift(i.shift));
-    const daysSince = Math.round((TODAY - new Date(2026, 10, 12)) / 86400000);
-    $('sfKpis').innerHTML =
-      kpi('Days since last injury', daysSince, 'Minor injury on Nov 12', 'good') +
-      kpi('Open incidents', list.filter(i => i.status === 'Open').length, 'Needs a closing action', list.some(i => i.status === 'Open') ? 'bad' : 'good') +
-      kpi('Near misses, 30 days', list.filter(i => i.type === 'Near miss').length, 'Reported is good: keep them coming') +
-      kpi('Compliance checks passing', `${compliance.filter(c => c.ok).length}/${compliance.length}`, 'Robot safety and data handling', compliance.every(c => c.ok) ? 'good' : 'warn');
-    $('incTable').innerHTML = list.length
-      ? `<tr><th>Date</th><th>Shift</th><th>Type</th><th>What happened</th><th>Action</th><th>Status</th></tr>` +
-        list.map(i => `<tr><td>${i.date}</td><td>${shiftTag(i.shift)}</td><td>${i.type}</td><td>${i.what}</td><td>${i.action}</td>
-          <td>${i.status === 'Open' ? `<button class="btn" data-close="${incidents.indexOf(i)}">Close</button>` : '<span class="pill ok">Closed</span>'}</td></tr>`).join('')
-      : '<tr><td class="empty">No incidents on this shift in the last 30 days.</td></tr>';
-    $('compTable').innerHTML = `<tr><th>Check</th><th>How often</th><th>Last done</th><th>Result</th></tr>` +
-      compliance.map(c => `<tr><td>${c.check}</td><td>${c.freq}</td><td>${c.last}</td><td><span class="pill ${c.ok ? 'ok' : 'maint'}">${c.ok ? 'Pass' : 'Action'}</span> ${c.ok ? '' : c.result}</td></tr>`).join('');
-  }
-
-  // ---------- cross-team ----------
-  function renderTeams() {
-    const open = issues.filter(i => i.status !== 'Closed');
-    $('tmKpis').innerHTML =
-      kpi('Open issues', open.length, 'Across 4 teams', open.length > 3 ? 'warn' : '') +
-      kpi('Waiting on other teams', issues.filter(i => i.status === 'Waiting on them').length, 'Follow up in their standup', 'warn') +
-      kpi('Rollouts in progress', rollouts.filter(r => r.stage < 3).length, 'Pilot or training') +
-      kpi('Live this month', rollouts.filter(r => r.stage === 3).length, 'On every shift', 'good');
-    const stCls = s => s === 'Closed' ? 'ok' : s === 'Waiting on them' ? 'maint' : 'info';
-    $('issueTable').innerHTML = `<tr><th>ID</th><th>Team</th><th>Issue</th><th>Raised</th><th>Owner</th><th>Floor impact</th><th>Status</th></tr>` +
-      issues.map(i => `<tr><td>${i.id}</td><td>${i.team}</td><td>${i.issue}</td><td>${i.raised}</td><td>${i.owner}</td><td>${i.impact}</td><td><span class="pill ${stCls(i.status)}">${i.status}</span></td></tr>`).join('');
-    $('rollTable').innerHTML = `<tr><th>Rollout</th><th>From</th>${STAGES.map(s => `<th>${s}</th>`).join('')}<th>Note</th><th></th></tr>` +
-      rollouts.map((r, i) => `<tr><td>${r.what}</td><td>${r.team}</td>${STAGES.map((_, k) => `<td>${k < r.stage ? '<span class="good">✓</span>' : k === r.stage ? '<span class="pill info">Now</span>' : '<span style="color:var(--line)">●</span>'}</td>`).join('')}<td>${r.note}</td>
-        <td class="num">${r.stage < 3 ? `<button class="btn ghost" data-advance="${i}">Advance</button>` : ''}</td></tr>`).join('');
-  }
-
-  // ---------- facilities ----------
-  function renderFacilities() {
-    const t = budgetTotals();
-    const totalEp = days.slice(-14).reduce((a, d) => a + SHIFTS.reduce((b, s) => b + d.byShift[s.id], 0), 0) / 14 * 30;
-    $('fcKpis').innerHTML =
-      kpi('November spend', usd(t.actual), `${pct(t.actual / t.plan)} of ${usd(t.plan)} plan`, t.actual > t.plan ? 'warn' : 'good') +
-      kpi('Cost per accepted episode', '$' + (t.actual / totalEp).toFixed(2), `~${fmt(totalEp)} episodes this month`) +
-      kpi('Over budget', budget.filter(b => b.actual > b.plan).length, budget.filter(b => b.actual > b.plan * 1.1).map(b => b.cat).join(', '), 'warn') +
-      kpi('Vendor renewals, 90 days', vendors.filter(v => /Jan|Feb/.test(v.renews)).length, 'Staffing agency first');
-    $('budgetTable').innerHTML = `<tr><th>Category</th><th class="num">Plan</th><th class="num">Actual</th><th class="num">Variance</th><th>Spent of plan</th></tr>` +
-      budget.map(b => { const v = b.actual - b.plan; return `<tr><td>${b.cat}</td><td class="num">${usd(b.plan)}</td><td class="num">${usd(b.actual)}</td>
-        <td class="num ${v > 0 ? 'bad' : v < 0 ? 'good' : ''}">${v > 0 ? '+' : v < 0 ? '−' : ''}${usd(Math.abs(v))}</td><td>${barCell(b.actual / b.plan, b.actual > b.plan ? 'var(--red)' : 'var(--green)')}</td></tr>`; }).join('') +
-      `<tr><td><b>Total</b></td><td class="num"><b>${usd(t.plan)}</b></td><td class="num"><b>${usd(t.actual)}</b></td><td class="num ${t.actual > t.plan ? 'bad' : 'good'}"><b>${t.actual > t.plan ? '+' : '−'}${usd(Math.abs(t.actual - t.plan))}</b></td><td></td></tr>`;
-    $('vendorTable').innerHTML = `<tr><th>Vendor</th><th>What</th><th>Renews</th><th>Status</th></tr>` +
-      vendors.map(v => `<tr><td>${v.name}</td><td>${v.what}</td><td>${v.renews}</td><td><span class="pill ${v.status === 'On track' ? 'ok' : 'maint'}">${v.status}</span></td></tr>`).join('');
-    $('supplyTable').innerHTML = `<tr><th>Item</th><th class="num">Qty</th><th>Status</th><th>ETA</th></tr>` +
-      supplies.map(s => `<tr><td>${s.item}</td><td class="num">${s.qty}</td><td><span class="pill ${s.status === 'Delivered' ? 'ok' : 'info'}">${s.status}</span></td><td>${s.eta}</td></tr>`).join('');
-  }
-
-  // ---------- planner ----------
-  const plan = { target: WEEKLY_TARGET, eph: 0, qa: 0, att: 0, hrs: HOURS, days: 7 };
-  (function initPlan() {
-    plan.eph = +(operators.reduce((a, o) => a + o.eph, 0) / operators.length).toFixed(1);
-    plan.qa = Math.round(operators.reduce((a, o) => a + o.qa, 0) / operators.length * 100);
-    plan.att = Math.round(operators.filter(o => o.present).length / operators.length * 100);
-    const map = { inTarget: 'target', inEph: 'eph', inQa: 'qa', inAtt: 'att', inHrs: 'hrs', inDays: 'days' };
-    Object.entries(map).forEach(([id, key]) => {
-      const el = $(id); el.value = plan[key];
-      el.addEventListener('input', () => { const v = parseFloat(el.value); if (!isNaN(v) && v > 0) { plan[key] = v; renderPlanner(); } });
-    });
-  })();
-  function renderPlanner() {
-    const perOpShift = plan.hrs * plan.eph * (plan.qa / 100);
-    const perShiftDay = plan.target / perOpShift / (3 * plan.days);
-    const schedule = Math.ceil(perShiftDay / (plan.att / 100));
-    const rows = SHIFTS.map(s => { const roster = operators.filter(o => o.shift === s.id && o.cert !== 'Ramp').length; return { s, roster, gap: roster - schedule }; });
-    const totalGap = rows.reduce((a, r) => a + Math.min(0, r.gap), 0);
-    $('planOut').innerHTML =
-      `<div class="grid half" style="margin-bottom:12px">
-        <div><div class="sub" style="margin:0">Schedule per shift, per day</div><div class="big">${schedule}</div><div class="sub">${perShiftDay.toFixed(1)} needed present ÷ ${plan.att}% attendance</div></div>
-        <div><div class="sub" style="margin:0">Each operator-shift yields</div><div class="big">${perOpShift.toFixed(1)}</div><div class="sub">accepted episodes (${plan.hrs}h × ${plan.eph}/h × ${plan.qa}% QA)</div></div>
-      </div>
-      <table><tr><th>Shift</th><th class="num">Certified roster</th><th class="num">Need</th><th class="num">Gap</th></tr>
-      ${rows.map(r => `<tr><td>${shiftTag(r.s.id)}</td><td class="num">${r.roster}</td><td class="num">${schedule}</td><td class="num ${r.gap < 0 ? 'bad' : 'good'}">${r.gap > 0 ? '+' : ''}${r.gap}</td></tr>`).join('')}</table>
-      <p class="sub" style="margin-top:12px">${totalGap < 0
-        ? `Short ${-totalGap} certified operator${totalGap === -1 ? '' : 's'} per day. The ${ramp.length} people in the ramp cohort close ${Math.min(ramp.length, -totalGap)} of that once certified; hire for the rest or lower the target.`
-        : 'The current roster covers this target. Extra people can backfill call-outs or cross-train.'}</p>`;
-  }
-
-  // ---------- actions ----------
-  document.addEventListener('click', e => {
-    const t = e.target.closest('button'); if (!t) return;
-    const d = t.dataset;
-    if (d.go) { state.tab = d.go; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-    if (d.coach) { const o = operators[+d.coach]; o.coached = !o.coached; }
-    else if (d.fix) { const r = rigs[+d.fix]; r.status = 'running'; r.uptime = Math.min(0.99, r.uptime + 0.02); downtimeLog.filter(x => x.rig === r.id && x.open).forEach(x => x.open = false); }
-    else if (d.close) incidents[+d.close].status = 'Closed';
-    else if (d.resolve) escalations[+d.resolve].resolved = true;
-    else if (d.order) spares[+d.order].ordered = true;
-    else if (d.advance) rollouts[+d.advance].stage = Math.min(3, rollouts[+d.advance].stage + 1);
-    else return;
-    render();
-  });
-  document.addEventListener('change', e => {
-    if (e.target.dataset.pb !== undefined) { playbook[+e.target.dataset.pb].done = e.target.checked; render(); }
-  });
-  $('copyReport').addEventListener('click', async () => {
-    const b = $('copyReport');
-    try { await navigator.clipboard.writeText(reportText()); b.textContent = 'Copied'; }
-    catch { b.textContent = 'Select and copy'; }
-    setTimeout(() => (b.textContent = 'Copy report'), 1600);
-  });
-
-  const RENDER = { overview: renderOverview, people: renderPeople, output: renderOutput, robots: renderRobots, process: renderProcess, safety: renderSafety, teams: renderTeams, facilities: renderFacilities, planner: renderPlanner };
-  function render() {
-    document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === state.tab));
-    document.querySelectorAll('#shiftSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.shift === state.shift));
-    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'p-' + state.tab));
-    $('shiftSeg').hidden = !SHIFT_TABS.includes(state.tab);
-    const active = document.querySelector('#tabs button[aria-selected="true"]');
-    const bar = $('tabs');
-    if (active && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: active.offsetLeft - bar.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2, behavior: 'smooth' });
-    RENDER[state.tab]();
-  }
-  render();
-})();
-</script>
 </body>
 </html>
