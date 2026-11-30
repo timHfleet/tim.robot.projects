@@ -27,14 +27,14 @@
     <p>The link may be old or mistyped. Everything is still on the main page.</p>
     <div class="links">
       <a class="primary" href="/tim.robot.projects/" id="home">Back to the portfolio</a>
-      <a class="ghost" href="/tim.robot.projects/ops-management.html" id="demo">Ops Management Capabilities</a>
+      <a class="ghost" href="/tim.robot.projects/#ops-management" id="demo">Ops Management Capabilities</a>
     </div>
   </main>
   <script>
     // Same page works on GitHub Pages (/tim.robot.projects/) and on Render (site root).
     if (!location.pathname.startsWith('/tim.robot.projects')) {
       document.getElementById('home').href = '/'
-      document.getElementById('demo').href = '/ops-management.html'
+      document.getElementById('demo').href = '/#ops-management'
     }
   </script>
 </body>

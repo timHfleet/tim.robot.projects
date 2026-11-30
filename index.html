@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
@@ -28,6 +28,7 @@
   <nav id="site-nav">
     <a href="#play">Play</a>
     <a href="#projects">Projects</a>
+    <a href="#ops-management">Ops</a>
     <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
@@ -225,27 +226,142 @@
       </div>
     </article>
 
-    <article class="project" id="ops-management">
-      <a class="shot" href="ops-management.html">
-        <img src="assets/ops-management.png" alt="Ops Management Capabilities: what I do on a robot data collection floor, with 150 robots kept deploy-ready and 70+ operators trained" loading="lazy">
-      </a>
-      <div class="project-body">
-        <p class="kicker">Operations management</p>
-        <h3>Ops Management Capabilities</h3>
-        <p class="pitch">How I run a robot data collection floor, from shift start to handoff, in eight areas a site operations manager owns.</p>
-        <ul>
-          <li>People and output: coverage, training 70+ operators, coaching, and data quality validated before it reaches training.</li>
-          <li>Robots, logistics and fleet readiness: a 150-robot humanoid fleet kept on current firmware and deploy-ready, with Foxglove and SSH diagnostics.</li>
-          <li>Process and safety: the SOPs, troubleshooting guides and safety training the floor runs on, plus incident logging and escalation.</li>
-          <li>Other teams and the site: primary floor contact for ML and hardware engineers, and facilities, vendors and supplies for a 100+ person site.</li>
-        </ul>
-        <ul class="chips"><li>Floor operations</li><li>People</li><li>Data quality</li><li>Fleet readiness</li><li>Safety</li><li>SOPs</li></ul>
-        <div class="links">
-          <a class="btn btn-small" href="ops-management.html">See my capabilities</a>
-        </div>
-      </div>
-    </article>
     <p class="note">The demos run on a free host: give them up to a minute to wake up.</p>
+  </section>
+
+  <!-- Ops management capabilities -->
+  <section id="ops-management" class="section ops">
+    <div class="section-head">
+      <p class="eyebrow">Ops management</p>
+      <h2>Ops Management Capabilities</h2>
+      <p class="section-sub">What I do on a robot data collection floor. As Operations Coordinator &amp; Shift Supervisor at The Bot Company, I ran day-to-day floor operations for the data collection team: the people, the robots, the data, and everything that keeps them working together.</p>
+    </div>
+
+    <h3 class="ops-sub">How I run a shift</h3>
+        <ol class="ops-shift">
+      <li><div class="ops-dot">1</div><h3>Get ready</h3><p>Robots clean, on current firmware and deploy-ready. Stations covered and staffing confirmed.</p></li>
+      <li><div class="ops-dot">2</div><h3>Assign the floor</h3><p>Operators scheduled to stations and tasks. Safety checks done before robots move.</p></li>
+      <li><div class="ops-dot">3</div><h3>Keep it running</h3><p>Watch throughput and data quality. Cover gaps when someone is out or a robot goes down.</p></li>
+      <li><div class="ops-dot">4</div><h3>Fix and escalate</h3><p>Recover robots, reset scenes and troubleshoot. Log defects and send them to the right team.</p></li>
+      <li><div class="ops-dot">5</div><h3>Report and hand off</h3><p>Share the numbers, blockers and open issues so the next shift starts clean.</p></li>
+    </ol>
+
+    <h3 class="ops-sub">What I own on the floor</h3>
+    <div class="ops-caps">
+
+      <article class="ops-cap">
+        <div class="ops-cap-head">
+          <div class="ops-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2c2.9.2 5 2.6 5 5.8"/></svg></div>
+          <h3><span class="ops-num">01</span>People</h3>
+        </div>
+        <p class="ops-lede">The right people at the right stations, trained to the standard and coached when they drift.</p>
+        <ul>
+          <li>Schedule operators and keep every shift covered through call-outs and staffing gaps.</li>
+          <li>Trained and onboarded 70+ new operators on robot operation, data collection and quality standards.</li>
+          <li>Coach on work standards, address issues directly, and relay operator concerns to management.</li>
+        </ul>
+        <div class="ops-floor"><b>On the floor</b>I was promoted from operator to supervisor in seven months, so I can demonstrate any task, not just describe it.</div>
+      </article>
+
+      <article class="ops-cap">
+        <div class="ops-cap-head">
+          <div class="ops-icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path d="m14.5 7.5 2 2 4-4"/></svg></div>
+          <h3><span class="ops-num">02</span>Output</h3>
+        </div>
+        <p class="ops-lede">Hitting the numbers with data that is actually usable for training.</p>
+        <ul>
+          <li>Track throughput and data-quality KPIs every shift.</li>
+          <li>Validate robot training and evaluation data before it enters the pipeline, and review model outputs for errors, edge cases and coverage gaps.</li>
+          <li>Report status, misses and the reasons behind them to engineering and management.</li>
+        </ul>
+        <div class="ops-floor"><b>On the floor</b>A bad episode caught on the floor costs minutes. Caught in training, it costs the model.</div>
+      </article>
+
+      <article class="ops-cap">
+        <div class="ops-cap-head">
+          <div class="ops-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+          <h3><span class="ops-num">03</span>Robots and equipment</h3>
+        </div>
+        <p class="ops-lede">Finding why a robot stopped and getting it back to work fast.</p>
+        <ul>
+          <li>Diagnose and fix hardware issues: sensors, actuators, connectors and mechanical assemblies.</li>
+          <li>Robot recovery and scene resets so sessions keep running safely.</li>
+          <li>Foxglove telemetry and SSH diagnostics to find the cause, and clear defect logs for the hardware team.</li>
+        </ul>
+        <div class="ops-floor"><b>On the floor</b>I used Foxglove daily to review robot data and telemetry, and SSH to command robots remotely for testing.</div>
+      </article>
+
+      <article class="ops-cap">
+        <div class="ops-cap-head">
+          <div class="ops-icon"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+          <h3><span class="ops-num">04</span>Process</h3>
+        </div>
+        <p class="ops-lede">The same task done the same way on every shift, written down so it scales.</p>
+        <ul>
+          <li>Authored the SOPs, troubleshooting guides and safety training the floor runs on.</li>
+          <li>Standardized workflows for robotics data collection and model learning tasks.</li>
+          <li>Turn fixes that work on one shift into the written standard, and built shift handoff reports into my fleet ops dashboard.</li>
+        </ul>
+        <div class="ops-floor"><b>On the floor</b>When a new operator has a question, the answer should already be in a guide.</div>
+      </article>
+
+      <article class="ops-cap">
+        <div class="ops-cap-head">
+          <div class="ops-icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3><span class="ops-num">05</span>Safety and compliance</h3>
+        </div>
+        <p class="ops-lede">People work next to moving robots. Safety comes before output.</p>
+        <ul>
+          <li>Enforce safe robot-operation and lab protocols on the floor.</li>
+          <li>Run routine safety checks before and during the shift.</li>
+          <li>Log, investigate and escalate incidents to keep the team compliant during data collection.</li>
+        </ul>
+        <div class="ops-floor"><b>On the floor</b>Near misses get logged too: they show where the next incident would come from.</div>
+      </article>
+
+      <article class="ops-cap">
+        <div class="ops-cap-head">
+          <div class="ops-icon"><svg viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3"/></svg></div>
+          <h3><span class="ops-num">06</span>Working with other teams</h3>
+        </div>
+        <p class="ops-lede">The link between the floor and the engineers who depend on it.</p>
+        <ul>
+          <li>Primary floor point of contact for ML engineers and the robotics, AI and hardware teams.</li>
+          <li>Escalate data, robot and hardware defects with the detail engineers need to act.</li>
+          <li>Communicate status, technical blockers and process bottlenecks, and bring new workflows to the floor.</li>
+        </ul>
+        <div class="ops-floor"><b>On the floor</b>A good escalation says what broke, how often, what it costs the floor, and what I already tried.</div>
+      </article>
+
+      <article class="ops-cap">
+        <div class="ops-cap-head">
+          <div class="ops-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg></div>
+          <h3><span class="ops-num">07</span>Facilities and budget</h3>
+        </div>
+        <p class="ops-lede">The space, vendors and supplies behind a working site, with an eye on cost.</p>
+        <ul>
+          <li>Owned office and facilities coordination for a 100+ person site.</li>
+          <li>Vendor management, supply ordering and workspace setup.</li>
+          <li>Cost-aware: my fleet ops dashboard tracks cost per usable episode, so spending ties back to output.</li>
+        </ul>
+        <div class="ops-floor"><b>On the floor</b>Operators shouldn't have to think about where supplies come from. That's my job.</div>
+      </article>
+
+      <article class="ops-cap">
+        <div class="ops-cap-head">
+          <div class="ops-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="13" height="10" rx="1.5"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg></div>
+          <h3><span class="ops-num">08</span>Logistics and fleet readiness</h3>
+        </div>
+        <p class="ops-lede">Every robot ready to work when the shift starts, at every site.</p>
+        <ul>
+          <li>Maintained a fleet of 150 humanoid robots: firmware kept current and deployed across sites.</li>
+          <li>Every robot clean and deploy-ready, and stations ready before operators arrive.</li>
+          <li>Robot and equipment logistics so the floor never waits on hardware or space.</li>
+        </ul>
+        <div class="ops-floor"><b>On the floor</b>Readiness is checked before the shift, not discovered during it.</div>
+      </article>
+
+    </div>
   </section>
 
   <!-- Experience -->
