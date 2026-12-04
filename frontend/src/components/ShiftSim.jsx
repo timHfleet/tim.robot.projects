@@ -8,7 +8,8 @@ const API = import.meta.env.VITE_API_URL ?? ''
 let tablePromise = null
 const loadTable = () => (tablePromise ??= import('../data/shift-sim.json').then((m) => m.default))
 
-let apiUp = null // null: not checked yet
+// GitHub Pages has no server behind it, so don't wait on a health check there.
+let apiUp = !API && location.hostname.endsWith('github.io') ? false : null // null: not checked yet
 async function checkApi() {
   if (apiUp !== null) return apiUp
   try {
