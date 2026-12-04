@@ -629,3 +629,220 @@ main > section.hero2 { width: 100%; }
   .ops-dot { margin: 0; grid-row: span 2; }
 }
 @media (max-width: 600px) { .ops-cap { padding: 18px; } }
+
+/* =====================================================================
+   Visual refresh: numbered sections, glowing bands, richer project cards,
+   metric tiles, skill icons and accent colors
+   ===================================================================== */
+body { overflow-x: clip; }
+main { counter-reset: sec; }
+
+/* Numbered eyebrows with a fading rule: "01 — Projects ────" */
+.section-head .eyebrow { display: flex; align-items: center; gap: 0.7rem; }
+.section-head .eyebrow::before {
+  counter-increment: sec;
+  content: counter(sec, decimal-leading-zero);
+  color: var(--orange);
+}
+.section-head .eyebrow::after {
+  content: "";
+  flex: 0 1 220px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.6), transparent);
+}
+.section-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); letter-spacing: -0.02em; }
+
+/* Full-width glowing bands behind alternate sections */
+#ops-management, #skills { position: relative; isolation: isolate; padding-bottom: 5rem; }
+#ops-management::before, #skills::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background:
+    radial-gradient(700px 320px at 15% 0%, rgba(139, 92, 246, 0.14), transparent 70%),
+    radial-gradient(600px 300px at 90% 100%, rgba(34, 211, 238, 0.09), transparent 70%),
+    linear-gradient(180deg, rgba(15, 22, 38, 0.9), rgba(10, 15, 26, 0.4));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+#ops-management { margin-top: 4.5rem; }
+#skills { margin-top: 4.5rem; }
+
+/* Highlight numbers: gradient digits and a glowing top edge */
+.stats { margin-top: 1rem; background: rgba(30, 42, 66, 0.6); }
+.stats > div { position: relative; padding: 1.7rem 1.4rem; background: linear-gradient(180deg, #131d31, #0f1626); }
+.stats > div::before {
+  content: "";
+  position: absolute;
+  left: 1.4rem;
+  right: 1.4rem;
+  top: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
+}
+.stats > div:nth-child(even)::before { background: linear-gradient(90deg, var(--orange), transparent); }
+.stats .num { font-size: clamp(2.2rem, 4vw, 3rem); letter-spacing: -0.02em; }
+.stats > div:nth-child(odd) .num { background: linear-gradient(90deg, #67e8f9, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stats > div:nth-child(even) .num { background: linear-gradient(90deg, #fdba74, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Project cards: accent gradient border, glow on hover, browser-framed screenshots */
+.project {
+  --accent: var(--cyan);
+  position: relative;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, #131d31, #0f1626) padding-box,
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 70%, transparent), var(--line) 35%, var(--line) 65%, rgba(139, 92, 246, 0.55)) border-box;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.project:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent), 0 24px 70px -30px color-mix(in srgb, var(--accent) 60%, transparent); }
+.project h3 { font-size: 1.6rem; letter-spacing: -0.01em; }
+.project .kicker { color: var(--accent); }
+.project-body ul:not(.chips) li::marker { color: var(--accent); }
+.project .chips li { border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); color: #cbd5e1; }
+.shot { background: #0b1220; }
+.shot-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.5rem 0.75rem;
+  background: #0d1526;
+  border-bottom: 1px solid var(--line);
+}
+.shot-bar i { width: 9px; height: 9px; border-radius: 50%; background: #334155; }
+.shot-bar i:first-child { background: #f87171; }
+.shot-bar i:nth-child(2) { background: #fbbf24; }
+.shot-bar i:nth-child(3) { background: #34d399; }
+.shot-bar span {
+  margin-left: 0.6rem;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0.15rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(30, 42, 66, 0.6);
+  color: var(--muted);
+  font: 500 0.7rem "JetBrains Mono", monospace;
+}
+
+/* Metric tiles inside each project */
+.proj-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 0 0 1.1rem; }
+.proj-stats > div {
+  padding: 0.7rem 0.8rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 8%, #0f1626);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line));
+}
+.proj-stats b { display: block; font: 600 1.25rem/1.15 "Space Grotesk", sans-serif; color: var(--accent); }
+.proj-stats span { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.78rem; line-height: 1.35; }
+
+/* Experience: card-style entries and metric pills */
+.timeline > li:first-child::before { background: var(--cyan); box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.18), 0 0 16px var(--cyan); }
+.timeline .what {
+  padding: 1.2rem 1.4rem;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(19, 29, 49, 0.9), rgba(15, 22, 38, 0.6));
+  border: 1px solid var(--line);
+}
+.timeline .what h3 { font-size: 1.3rem; }
+.what ul li::marker { color: var(--cyan); }
+.exp-metrics { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0 !important; margin: 0 0 1rem !important; }
+.exp-metrics li {
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  color: #cbd5e1;
+  font-size: 0.85rem;
+}
+.exp-metrics li:nth-child(even) { background: rgba(249, 115, 22, 0.08); border-color: rgba(249, 115, 22, 0.3); }
+.exp-metrics b { font-family: "Space Grotesk", sans-serif; color: #fff; }
+
+/* Ops: rotate accent colors through the capability cards */
+.ops-cap:nth-child(3n + 2) .ops-icon { background: rgba(167, 139, 250, 0.1); border-color: rgba(167, 139, 250, 0.3); }
+.ops-cap:nth-child(3n + 2) .ops-icon svg { stroke: var(--violet-2); }
+.ops-cap:nth-child(3n + 3) .ops-icon { background: rgba(249, 115, 22, 0.1); border-color: rgba(249, 115, 22, 0.3); }
+.ops-cap:nth-child(3n + 3) .ops-icon svg { stroke: var(--orange); }
+.ops-cap { transition: transform 0.2s ease, border-color 0.2s ease; background: linear-gradient(180deg, #131d31, #0f1626); }
+.ops-cap:hover { transform: translateY(-3px); border-color: #2c3b5a; }
+.ops-cap li::marker { color: var(--cyan); }
+.ops-dot { box-shadow: 0 0 18px rgba(34, 211, 238, 0.25); }
+
+/* Skills: icons and a colored top edge */
+.skill-card { --tone: var(--cyan); background: linear-gradient(180deg, #131d31, #0f1626); }
+.skill-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--tone), transparent 80%);
+}
+.skill-card:nth-child(3n + 2) { --tone: var(--violet-2); }
+.skill-card:nth-child(3n + 3) { --tone: var(--orange); }
+.skill-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 0.9rem;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+}
+.skill-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--tone); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.skill-wide { display: grid; grid-template-columns: auto 1fr; column-gap: 1.1rem; align-items: center; }
+.skill-wide .skill-icon { grid-row: span 2; margin: 0; width: 52px; height: 52px; }
+.skill-wide h3 { margin-bottom: 0.3rem; }
+
+/* Contact: a slowly turning gradient ring */
+.contact { position: relative; overflow: hidden; isolation: isolate; border: 1px solid transparent; padding: 4rem 2rem; }
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -2;
+  border-radius: inherit;
+  background: conic-gradient(from var(--spin, 0deg), var(--cyan), var(--violet), var(--orange), var(--cyan));
+  animation: ring-spin 10s linear infinite;
+}
+.contact::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: calc(var(--radius) + 5px);
+  background:
+    radial-gradient(600px 240px at 50% 0%, rgba(34, 211, 238, 0.14), transparent 70%),
+    radial-gradient(500px 200px at 50% 100%, rgba(139, 92, 246, 0.14), transparent 70%),
+    var(--card);
+}
+.contact h2 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -0.02em; }
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes ring-spin { to { --spin: 360deg; } }
+
+@media (max-width: 900px) {
+  .proj-stats { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 600px) {
+  .proj-stats { grid-template-columns: 1fr; }
+  .proj-stats > div { display: flex; align-items: baseline; gap: 0.6rem; }
+  .skill-wide { grid-template-columns: 1fr; }
+  .skill-wide .skill-icon { grid-row: auto; margin-bottom: 0.9rem; width: 40px; height: 40px; }
+  .section-head .eyebrow::after { flex-basis: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact::before { animation: none; }
+  .project, .ops-cap { transition: none; }
+}
+
+/* Let a long row of project buttons wrap instead of squeezing the labels */
+.links { flex-wrap: wrap; }
+.links .btn { white-space: nowrap; }
+@media (max-width: 600px) { .proj-stats b { white-space: nowrap; } }

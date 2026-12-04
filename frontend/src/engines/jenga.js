@@ -1,3 +1,4 @@
+import Matter from "matter-js"
 // Hero robot arm + Jenga tower.
 //
 // The arm is a 3-link planar arm that reaches for the cursor with the same
@@ -17,7 +18,7 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const status = document.getElementById('arm-status')
   const resetBtn = document.getElementById('arm-reset')
-  const M = window.Matter // physics (optional: the arm still works without it)
+  const M = Matter // physics
 
   let W = 0, H = 0, dpr = 1, scale = 1
   const L = [0.34, 0.3, 0.12] // link lengths (m), like the simulator

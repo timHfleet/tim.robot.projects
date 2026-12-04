@@ -1,19 +1,17 @@
-# Render Blueprint: hosts this portfolio as a static site.
-# GitHub Pages serves the same files at https://timhfleet.github.io/tim.robot.projects/
+# Render Blueprint: the full site with its Python API.
+# FastAPI serves the React build at / and the API at /api (content and the shift simulator).
+# GitHub Pages serves a static copy at https://timhfleet.github.io/tim.robot.projects/
 services:
   - type: web
-    name: tim-robot-portfolio
-    runtime: static
-    buildCommand: echo "Static site, nothing to build"
-    staticPublishPath: .
-    pullRequestPreviewsEnabled: false
-    headers:
-      - path: /assets/*
-        name: Cache-Control
-        value: public, max-age=604800
-      - path: /*
-        name: X-Content-Type-Options
-        value: nosniff
-      - path: /*
-        name: Referrer-Policy
-        value: strict-origin-when-cross-origin
+    name: tim-robot-portfolio-api
+    runtime: python
+    plan: free
+    buildCommand: >-
+      pip install -r backend/requirements.txt &&
+      python -m backend.export_static &&
+      cd frontend && npm ci && npm run build
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.10"
