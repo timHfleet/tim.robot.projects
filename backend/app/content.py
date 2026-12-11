@@ -81,6 +81,35 @@ PROJECTS = [
         ],
     },
     {
+        "id": "fleet-tickets",
+        "group": "main",
+        "accent": "#f87171",
+        "url": "https://timhfleet.github.io/robot-fleet-tickets/",
+        "host": "timhfleet.github.io/robot-fleet-tickets",
+        "image": "assets/fleet-tickets.png",
+        "alt": "Robot fleet tickets: a board of repair tickets in To do, Assigned, In progress and Resolved columns, each with its robot and priority",
+        "kicker": "Dec 2026 · Operations software",
+        "title": "Robot Fleet Tickets",
+        "pitch": "A repair-ticket tracker for a robot fleet: log a problem in seconds, move it across the board to fixed, and see every robot's status and ticket history.",
+        "stats": [
+            {"b": "5", "s": "views: board, list, robots, fleet health, reports"},
+            {"b": "3 s", "s": "sync between teammates"},
+            {"b": "Daily", "s": "scheduled job feeds new tickets"},
+        ],
+        "bullets": [
+            "A ticket board built for a shift: a short create form (what's wrong, which robot, how urgent), one action button per card, and overdue flags against response targets.",
+            "A robots page with each robot's status, time in that state, open tickets, average time to fix and full ticket history; fleet health shows who is in the shop or fixed and ready.",
+            "Reports: problems by robot part on a robot diagram, tickets per robot, share fixed within target and created vs. resolved over two weeks.",
+            "Python backend: Flask with a small REST API on SQLite locally or Postgres in production, a sign-in, version checks so a scheduled feed never overwrites a teammate's change, and a Render blueprint for one-click deploy.",
+        ],
+        "chips": ["Python", "Flask", "SQL", "Postgres", "JavaScript", "REST API", "Render"],
+        "demo": "https://timhfleet.github.io/robot-fleet-tickets/",
+        "links": [
+            {"label": "Open full screen", "href": "https://timhfleet.github.io/robot-fleet-tickets/"},
+            {"label": "Code", "href": "https://github.com/timHfleet/robot-fleet-tickets"},
+        ],
+    },
+    {
         "id": "superbill-assist",
         "group": "additional",
         "accent": "#fb923c",
@@ -282,7 +311,7 @@ SKILLS = [
         "title": "AI agentic engineering",
         "wide": True,
         "text": "Shipping full-stack apps with AI coding agents (Claude Code): breaking work into agent-sized tasks, writing clear specs, reviewing and testing agent-written code, and checking it live before deploying.",
-        "evidence": [["Robot Simulator", "arm-sim"], ["Fleet Ops Metrics", "fleet-ops"], ["Superbill Assist", "superbill-assist"]],
+        "evidence": [["Robot Simulator", "arm-sim"], ["Fleet Ops Metrics", "fleet-ops"], ["Fleet Tickets", "fleet-tickets"], ["Superbill Assist", "superbill-assist"]],
     },
     {
         "icon": "people",
@@ -294,7 +323,7 @@ SKILLS = [
         "icon": "wrench",
         "title": "Robotics hands-on",
         "text": "Fleet maintenance and firmware rollout, hardware troubleshooting, Foxglove telemetry, SSH and Linux, teleoperation, pick-and-place, robot recovery.",
-        "evidence": [["R&D Operator role", "experience"], ["Robots and equipment", "ops-management"]],
+        "evidence": [["R&D Operator role", "experience"], ["Robots and equipment", "ops-management"], ["Fleet Tickets", "fleet-tickets"]],
     },
     {
         "icon": "cube",
